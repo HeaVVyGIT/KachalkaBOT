@@ -20,9 +20,23 @@
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:radial-gradient(1200px 800px at 20% -10%, #1c2a5e 0%, var(--bg) 55%) fixed;
-    color:var(--text); max-width:480px; margin:0 auto;
-    padding:0 0 calc(84px + var(--safe-bottom)) 0; 
+    color:var(--text); 
+    /* Центрируем весь контент (включая меню) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding:0; 
   }
+  
+  /* Обертка для контента, чтобы ограничить ширину */
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    padding-bottom: calc(84px + var(--safe-bottom));
+    min-height: 100vh;
+  }
+
   h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.3px}
   h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
   .wrap{padding:14px 14px 0}
@@ -34,6 +48,7 @@
     backdrop-filter:blur(8px);
     display:flex;align-items:center;justify-content:space-between;
     gap:10px;
+    width: 100%;
   }
   .lvl-pill{
     display:flex;align-items:center;gap:8px;
@@ -87,25 +102,32 @@
   .view.active{display:block;animation:slideIn .3s ease both}
   @keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 
-  /* АБСОЛЮТНО ЖЕСТКОЕ МЕНЮ, КОТОРОЕ НЕ МОЖЕТ СЪЕХАТЬ */
+  /* ЖЕСТКОЕ МЕНЮ ВНУТРИ КОНТЕЙНЕРА */
   nav{
     position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
     bottom: calc(12px + var(--safe-bottom));
     width: calc(100% - 24px);
-    max-width: 456px;
+    max-width: 456px; /* 480 - 24 отступа */
+    left: 50%;
+    transform: translateX(-50%);
     background: rgba(22,33,62,.95);
     backdrop-filter: blur(14px);
     border: 1px solid rgba(255,255,255,.08);
     border-radius: 20px;
     padding: 8px;
     display: flex;
-    justify-content: space-around; /* Равномерное распределение */
+    justify-content: space-between;
     box-shadow: 0 14px 40px rgba(0,0,0,.5);
     z-index: 30;
-    margin: 0;
   }
+  /* Если экран шире 480px, привязываем меню к левому краю контейнера */
+  @media (min-width: 481px) {
+    nav {
+      left: calc(50% - 240px);
+      transform: none;
+    }
+  }
+  
   nav button{
     background: none;
     border: none;
@@ -122,7 +144,7 @@
     border-radius: 12px;
     cursor: pointer;
     transition: color .2s, background .2s, transform .15s;
-    min-width: 0; /* Позволяет тексту сжиматься, а не выталкивать кнопки */
+    min-width: 0;
   }
   nav button .ic{font-size: 18px; line-height: 1}
   nav button.active{color:#fff;background:linear-gradient(135deg,rgba(233,69,96,.25),rgba(78,156,255,.25))}
@@ -274,158 +296,161 @@
 </head>
 <body class="preload">
 
-<header>
-  <button class="tg-back" id="tgBack" onclick="goBack()" aria-label="Назад">←</button>
-  <h1>🏋️ Gym Hero</h1>
-  <div class="lvl-pill">LVL <b id="hLvl">1</b></div>
-</header>
+<!-- ОБЕРТКА ДЛЯ ЦЕНТРИРОВАНИЯ -->
+<div class="app-container">
+  <header>
+    <button class="tg-back" id="tgBack" onclick="goBack()" aria-label="Назад">←</button>
+    <h1>🏋️ Gym Hero</h1>
+    <div class="lvl-pill">LVL <b id="hLvl">1</b></div>
+  </header>
 
-<div id="toastLayer"></div>
+  <div id="toastLayer"></div>
 
-<div class="wrap">
-  <div class="view active" id="v-train">
-    <div id="trainIdle">
+  <div class="wrap">
+    <div class="view active" id="v-train">
+      <div id="trainIdle">
+        <div class="card" style="text-align:center">
+          <div style="font-size:52px;margin:6px 0 10px">💪</div>
+          <h2 style="justify-content:center;font-size:18px">Готов к тренировке?</h2>
+          <p class="small" style="margin:0 0 16px">Нажми «Начать», добавляй подходы, затем «Закончить» — и получи XP.</p>
+          <button class="ok" onclick="startSession()">▶ Начать тренировку</button>
+        </div>
+      </div>
+
+      <div id="trainActive" style="display:none">
+        <div class="card">
+          <h2>⏱ Отдых</h2>
+          <div class="timer">
+            <div class="t" id="timerVal">1:30</div>
+            <button class="ghost" id="timerBtn" onclick="toggleTimer()" style="margin:0">Старт</button>
+            <button class="ghost" onclick="resetTimer()" style="margin:0">↺</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Добавить подход</h2>
+          <select id="exercise"></select>
+          <div class="row">
+            <input id="weight" type="number" inputmode="decimal" placeholder="Вес, кг">
+            <input id="reps" type="number" inputmode="numeric" placeholder="Повторы">
+          </div>
+          <button onclick="addSet()">＋ Записать подход</button>
+        </div>
+
+        <div class="card">
+          <h2>Текущая тренировка <span class="small" id="sessionCount" style="font-weight:400"></span></h2>
+          <div id="sessionList"><div class="empty">Пока нет подходов</div></div>
+          <div id="sessionXp" class="small" style="text-align:center;margin:10px 0"></div>
+          <button class="gold" onclick="finishSession()">🏁 Закончить тренировку</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="v-hero">
       <div class="card" style="text-align:center">
-        <div style="font-size:52px;margin:6px 0 10px">💪</div>
-        <h2 style="justify-content:center;font-size:18px">Готов к тренировке?</h2>
-        <p class="small" style="margin:0 0 16px">Нажми «Начать», добавляй подходы, затем «Закончить» — и получи XP.</p>
-        <button class="ok" onclick="startSession()">▶ Начать тренировку</button>
+        <div class="small" style="margin-bottom:8px">Персонаж</div>
+        <div class="ring-wrap">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd700"/>
+                <stop offset="100%" stop-color="#ff6b8a"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+            <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52" fill="none" stroke-width="10"
+                    stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div class="ring-center">
+            <div class="big" id="heroLvl">1</div>
+            <div class="lbl">LVL</div>
+          </div>
+        </div>
+        <div style="font-size:15px;font-weight:800;margin:2px 0 10px;cursor:pointer" onclick="rename()">
+          <span id="heroName">Воин</span> ✏️
+        </div>
+        <div class="small" id="heroXp"></div>
+        <div class="sound-hint" style="margin-top:8px">🔊 <span id="soundState">звук вкл</span> · <span style="cursor:pointer;color:var(--xp)" onclick="toggleSound()">переключить</span></div>
+        <button class="ghost" style="margin-top:12px" onclick="shareApp()">📤 Поделиться</button>
+      </div>
+
+      <div class="card">
+        <h2>🧬 Тело</h2>
+        <div class="schema">
+          <div class="figure">
+            <div class="part p-arms-l" id="fig-arms"></div>
+            <div class="part p-arms-r" id="fig-arms2"></div>
+            <div class="part p-chest"  id="fig-press"></div>
+            <div class="part p-back"   id="fig-back"></div>
+            <div class="part p-abs"    id="fig-core"></div>
+            <div class="part p-legs-l" id="fig-legs"></div>
+            <div class="part p-legs-r" id="fig-legs2"></div>
+          </div>
+        </div>
+        <div id="skills"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Статистика</h2>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Всего XP</div><div class="v" id="s-xp">0</div></div>
+          <div class="stat"><div class="k">Тренировок</div><div class="v" id="s-days">0</div></div>
+          <div class="stat"><div class="k">Подходов</div><div class="v" id="s-sets">0</div></div>
+          <div class="stat"><div class="k">Рекордов</div><div class="v" id="s-rec">0</div></div>
+        </div>
       </div>
     </div>
 
-    <div id="trainActive" style="display:none">
+    <div class="view" id="v-measures">
       <div class="card">
-        <h2>⏱ Отдых</h2>
-        <div class="timer">
-          <div class="t" id="timerVal">1:30</div>
-          <button class="ghost" id="timerBtn" onclick="toggleTimer()" style="margin:0">Старт</button>
-          <button class="ghost" onclick="resetTimer()" style="margin:0">↺</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Добавить подход</h2>
-        <select id="exercise"></select>
+        <h2>📏 Новые замеры</h2>
         <div class="row">
-          <input id="weight" type="number" inputmode="decimal" placeholder="Вес, кг">
-          <input id="reps" type="number" inputmode="numeric" placeholder="Повторы">
+          <input id="bodyWeight" type="number" inputmode="decimal" placeholder="Вес тела">
+          <input id="chest" type="number" inputmode="decimal" placeholder="Грудь">
         </div>
-        <button onclick="addSet()">＋ Записать подход</button>
+        <div class="row">
+          <input id="waist" type="number" inputmode="decimal" placeholder="Талия">
+          <input id="biceps" type="number" inputmode="decimal" placeholder="Бицепс">
+        </div>
+        <input id="thighs" type="number" inputmode="decimal" placeholder="Бедро">
+        <button onclick="saveMeasure()">💾 Сохранить</button>
       </div>
-
       <div class="card">
-        <h2>Текущая тренировка <span class="small" id="sessionCount" style="font-weight:400"></span></h2>
-        <div id="sessionList"><div class="empty">Пока нет подходов</div></div>
-        <div id="sessionXp" class="small" style="text-align:center;margin:10px 0"></div>
-        <button class="gold" onclick="finishSession()">🏁 Закончить тренировку</button>
+        <h2>История замеров</h2>
+        <div id="measureList"><div class="empty">Замеров пока нет</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-ach">
+      <div class="card">
+        <h2>🏆 Достижения</h2>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-log">
+      <div class="card">
+        <h2>📜 История подходов</h2>
+        <div id="logList"><div class="empty">Пока пусто</div></div>
+      </div>
+      <div class="card">
+        <h2>⚙️ Данные</h2>
+        <button class="ghost" onclick="exportData()">⬇ Экспорт JSON</button>
+        <button class="ghost" onclick="document.getElementById('imp').click()">⬆ Импорт JSON</button>
+        <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(event)">
+        <button class="ghost" style="color:#ff6b8a" onclick="resetAll()">🗑 Сбросить всё</button>
       </div>
     </div>
   </div>
 
-  <div class="view" id="v-hero">
-    <div class="card" style="text-align:center">
-      <div class="small" style="margin-bottom:8px">Персонаж</div>
-      <div class="ring-wrap">
-        <svg width="120" height="120" viewBox="0 0 120 120">
-          <defs>
-            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffd700"/>
-              <stop offset="100%" stop-color="#ff6b8a"/>
-            </linearGradient>
-          </defs>
-          <circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
-          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52" fill="none" stroke-width="10"
-                  stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
-        </svg>
-        <div class="ring-center">
-          <div class="big" id="heroLvl">1</div>
-          <div class="lbl">LVL</div>
-        </div>
-      </div>
-      <div style="font-size:15px;font-weight:800;margin:2px 0 10px;cursor:pointer" onclick="rename()">
-        <span id="heroName">Воин</span> ✏️
-      </div>
-      <div class="small" id="heroXp"></div>
-      <div class="sound-hint" style="margin-top:8px">🔊 <span id="soundState">звук вкл</span> · <span style="cursor:pointer;color:var(--xp)" onclick="toggleSound()">переключить</span></div>
-      <button class="ghost" style="margin-top:12px" onclick="shareApp()">📤 Поделиться</button>
-    </div>
-
-    <div class="card">
-      <h2>🧬 Тело</h2>
-      <div class="schema">
-        <div class="figure">
-          <div class="part p-arms-l" id="fig-arms"></div>
-          <div class="part p-arms-r" id="fig-arms2"></div>
-          <div class="part p-chest"  id="fig-press"></div>
-          <div class="part p-back"   id="fig-back"></div>
-          <div class="part p-abs"    id="fig-core"></div>
-          <div class="part p-legs-l" id="fig-legs"></div>
-          <div class="part p-legs-r" id="fig-legs2"></div>
-        </div>
-      </div>
-      <div id="skills"></div>
-    </div>
-
-    <div class="card">
-      <h2>📊 Статистика</h2>
-      <div class="stat-grid">
-        <div class="stat"><div class="k">Всего XP</div><div class="v" id="s-xp">0</div></div>
-        <div class="stat"><div class="k">Тренировок</div><div class="v" id="s-days">0</div></div>
-        <div class="stat"><div class="k">Подходов</div><div class="v" id="s-sets">0</div></div>
-        <div class="stat"><div class="k">Рекордов</div><div class="v" id="s-rec">0</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="view" id="v-measures">
-    <div class="card">
-      <h2>📏 Новые замеры</h2>
-      <div class="row">
-        <input id="bodyWeight" type="number" inputmode="decimal" placeholder="Вес тела">
-        <input id="chest" type="number" inputmode="decimal" placeholder="Грудь">
-      </div>
-      <div class="row">
-        <input id="waist" type="number" inputmode="decimal" placeholder="Талия">
-        <input id="biceps" type="number" inputmode="decimal" placeholder="Бицепс">
-      </div>
-      <input id="thighs" type="number" inputmode="decimal" placeholder="Бедро">
-      <button onclick="saveMeasure()">💾 Сохранить</button>
-    </div>
-    <div class="card">
-      <h2>История замеров</h2>
-      <div id="measureList"><div class="empty">Замеров пока нет</div></div>
-    </div>
-  </div>
-
-  <div class="view" id="v-ach">
-    <div class="card">
-      <h2>🏆 Достижения</h2>
-      <div class="ach-grid" id="achGrid"></div>
-    </div>
-  </div>
-
-  <div class="view" id="v-log">
-    <div class="card">
-      <h2>📜 История подходов</h2>
-      <div id="logList"><div class="empty">Пока пусто</div></div>
-    </div>
-    <div class="card">
-      <h2>⚙️ Данные</h2>
-      <button class="ghost" onclick="exportData()">⬇ Экспорт JSON</button>
-      <button class="ghost" onclick="document.getElementById('imp').click()">⬆ Импорт JSON</button>
-      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(event)">
-      <button class="ghost" style="color:#ff6b8a" onclick="resetAll()">🗑 Сбросить всё</button>
-    </div>
-  </div>
+  <nav>
+    <button class="active" data-v="train"   onclick="switchView('train',this)"><span class="ic">🏋️</span>Тренировка</button>
+    <button data-v="hero"    onclick="switchView('hero',this)"><span class="ic">🦸</span>Персонаж</button>
+    <button data-v="measures" onclick="switchView('measures',this)"><span class="ic">📏</span>Замеры</button>
+    <button data-v="ach"     onclick="switchView('ach',this)"><span class="ic">🏆</span>Достижения</button>
+    <button data-v="log"     onclick="switchView('log',this)"><span class="ic">📜</span>История</button>
+  </nav>
 </div>
-
-<nav>
-  <button class="active" data-v="train"   onclick="switchView('train',this)"><span class="ic">🏋️</span>Тренировка</button>
-  <button data-v="hero"    onclick="switchView('hero',this)"><span class="ic">🦸</span>Персонаж</button>
-  <button data-v="measures" onclick="switchView('measures',this)"><span class="ic">📏</span>Замеры</button>
-  <button data-v="ach"     onclick="switchView('ach',this)"><span class="ic">🏆</span>Достижения</button>
-  <button data-v="log"     onclick="switchView('log',this)"><span class="ic">📜</span>История</button>
-</nav>
 
 <script>
 /* ============================================================
