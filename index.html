@@ -112,75 +112,61 @@
   nav button.active{color:#fff;background:linear-gradient(135deg,rgba(233,69,96,.25),rgba(78,156,255,.25))}
   nav button:active{transform:scale(.92)}
 
-  /* === НОВАЯ КИБЕР-СХЕМА (Улучшенный SVG) === */
-  .cyber-container {
-    position: relative;
-    width: 180px;
-    height: 320px;
+  /* === ЭМОДЗИ-МАНЕКЕН === */
+  .emoji-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 4px;
+    width: 140px;
     margin: 10px auto 20px;
-    background: radial-gradient(circle at center, rgba(78,156,255,0.1) 0%, transparent 70%);
-  }
-
-  /* Эффект сканирования */
-  .scan-line {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #4e9cff, transparent);
-    box-shadow: 0 0 15px #4e9cff;
-    animation: scan 3s linear infinite;
-    opacity: 0.7;
-    z-index: 5;
-  }
-  @keyframes scan {
-    0% { top: 0; opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { top: 100%; opacity: 0; }
-  }
-
-  .cyber-bg-grid {
-    position: absolute;
-    inset: -20px;
-    background-image: 
-      linear-gradient(rgba(78,156,255,0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(78,156,255,0.1) 1px, transparent 1px);
-    background-size: 15px 15px;
-    border-radius: 50%;
-    pointer-events: none;
-    mask-image: radial-gradient(circle at center, black 20%, transparent 60%);
-    -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 60%);
-    z-index: 1;
-  }
-
-  .body-svg {
-    width: 100%;
-    height: 100%;
     position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 0 20px rgba(78,156,255,0.4));
+    justify-items: center;
+    align-items: center;
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .emoji-body::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    background: radial-gradient(circle, rgba(78,156,255,0.15) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
   }
 
-  /* Базовый стиль всех элементов тела */
-  .body-svg path, .body-svg circle, .body-svg ellipse, .body-svg line {
-    fill: rgba(20, 30, 60, 0.6);
-    stroke: rgba(78,156,255,0.6);
-    stroke-width: 1.5;
-    transition: all 0.6s ease;
+  .emoji-part {
+    font-size: 28px;
+    line-height: 1;
+    text-align: center;
+    transition: all 0.5s ease;
+    opacity: 0.3;
+    filter: grayscale(1);
+    cursor: default;
+    user-select: none;
+  }
+  
+  .emoji-part.lit {
+    opacity: 1;
+    filter: grayscale(0) drop-shadow(0 0 10px rgba(78,156,255,0.8));
+    transform: scale(1.1);
+  }
+  
+  .emoji-part.core.lit {
+    filter: grayscale(0) drop-shadow(0 0 12px rgba(233,69,96,0.9));
   }
 
-  /* Стиль для прокачанных мышц (Неон) */
-  .body-svg .lit {
-    fill: rgba(78,156,255,0.4);
-    stroke: #8ec5ff;
-    filter: drop-shadow(0 0 12px rgba(78,156,255,0.9));
-  }
-  /* Стиль для пресса (Красный неон) */
-  .body-svg .core-lit {
-    fill: rgba(233,69,96,0.4) !important;
-    stroke: #ff6b8a !important;
-    filter: drop-shadow(0 0 12px rgba(233,69,96,0.9)) !important;
-  }
+  .e-head   { grid-column: 2; grid-row: 1; font-size: 32px; }
+  .e-chest  { grid-column: 2; grid-row: 2; }
+  .e-back   { grid-column: 1 / span 3; grid-row: 2; font-size: 14px; position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-style: italic; letter-spacing: 2px; }
+  .e-arms-l { grid-column: 1; grid-row: 2; }
+  .e-arms-r { grid-column: 3; grid-row: 2; }
+  .e-core   { grid-column: 2; grid-row: 3; }
+  .e-legs-l { grid-column: 1; grid-row: 4; }
+  .e-legs-r { grid-column: 3; grid-row: 4; }
+  .e-back { opacity: 0; }
 
   .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .stat{
@@ -305,10 +291,10 @@
   <div class="wrap">
     <div class="view active" id="v-train">
       <div id="trainIdle">
-        <div class="card" style="text-align:center; margin-top: 14px;">
-          <div style="font-size:52px;margin:6px 0 10px">💪</div>
-          <h2 style="justify-content:center;font-size:18px">Готов к тренировке?</h2>
-          <p class="small" style="margin:0 0 16px">Нажми «Начать», добавляй подходы, затем «Закончить» — и получи XP.</p>
+        <!-- Убран большой эмодзи, уменьшены отступы -->
+        <div class="card" style="text-align:center; margin-top: 14px; padding: 24px 16px;">
+          <h2 style="justify-content:center;font-size:18px; margin-bottom: 8px;">Готов к тренировке?</h2>
+          <p class="small" style="margin:0 0 20px">Нажми «Начать», добавляй подходы, затем «Закончить» — и получи XP.</p>
           <button class="ok" onclick="startSession()">▶ Начать тренировку</button>
         </div>
       </div>
@@ -372,51 +358,22 @@
 
       <div class="card">
         <h2>🧬 Твоё тело</h2>
-        <div class="cyber-container">
-          <div class="cyber-bg-grid"></div>
-          <div class="scan-line"></div>
+        
+        <div class="emoji-body">
+          <div class="emoji-part e-head" id="fig-head">🧑‍🦲</div>
           
-          <!-- СЛОЖНЫЙ КИБЕР-МАНЕКЕН -->
-          <svg class="body-svg" viewBox="0 0 100 180">
-            <!-- Голова (череп/шлем) -->
-            <path d="M50 10 C40 10 35 18 35 25 C35 30 38 35 42 38 L58 38 C62 35 65 30 65 25 C65 18 60 10 50 10 Z" fill="rgba(20,30,60,0.8)"/>
-            <!-- Глаз (визор) -->
-            <path d="M42 22 L58 22 L55 28 L45 28 Z" fill="none" stroke="#4e9cff" stroke-width="2" filter="drop-shadow(0 0 5px #4e9cff)"/>
-
-            <!-- Шея (провода) -->
-            <path d="M46 38 L54 38 L54 45 L46 45 Z" />
-            <!-- Трапеции -->
-            <path d="M30 45 L70 45 L75 55 L50 60 L25 55 Z" />
-            
-            <!-- Грудь (Жим) -->
-            <path id="fig-press" d="M32 55 L68 55 L65 75 L50 80 L35 75 Z" />
-            
-            <!-- Спина (пунктир сзади) -->
-            <path id="fig-back" d="M40 55 L60 55 L60 65 L40 65 Z" style="fill: rgba(255,215,0,0.1); stroke: rgba(255,215,0,0.4); stroke-dasharray: 4 2;" />
-
-            <!-- Пресс (Кор) -->
-            <path id="fig-core" d="M36 78 L64 78 L60 100 L40 100 Z" />
-            <!-- Кубики пресса (декор) -->
-            <line x1="50" y1="80" x2="50" y2="98" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
-            <line x1="40" y1="88" x2="60" y2="88" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
-
-            <!-- Левая рука (составная) -->
-            <path id="fig-arms" d="M25 55 L15 80 L18 90 L25 90 L28 80 L32 55 Z" />
-            <!-- Правая рука -->
-            <path id="fig-arms2" d="M75 55 L85 80 L82 90 L75 90 L72 80 L68 55 Z" />
-            <!-- Суставы рук (светящиеся точки) -->
-            <circle cx="20" cy="85" r="3" fill="#4e9cff" />
-            <circle cx="80" cy="85" r="3" fill="#4e9cff" />
-
-            <!-- Левая нога -->
-            <path id="fig-legs" d="M40 105 L48 105 L46 165 L32 165 L35 105 Z" />
-            <!-- Правая нога -->
-            <path id="fig-legs2" d="M60 105 L52 105 L54 165 L68 165 L65 105 Z" />
-            <!-- Колени -->
-            <circle cx="43" cy="135" r="3" fill="#4e9cff" />
-            <circle cx="57" cy="135" r="3" fill="#4e9cff" />
-          </svg>
+          <div class="emoji-part e-arms-l" id="fig-arms">💪</div>
+          <div class="emoji-part e-chest" id="fig-press">👕</div>
+          <div class="emoji-part e-arms-r" id="fig-arms2">💪</div>
+          
+          <div class="emoji-part e-core" id="fig-core">🧱</div>
+          
+          <div class="emoji-part e-legs-l" id="fig-legs">🦵</div>
+          <div class="emoji-part e-legs-r" id="fig-legs2">🦵</div>
+          
+          <div id="fig-back" style="display:none;"></div>
         </div>
+        
         <div id="skills"></div>
       </div>
 
