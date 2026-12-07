@@ -31,7 +31,8 @@
     width: 100%;
     max-width: 480px;
     position: relative;
-    padding-bottom: calc(84px + var(--safe-bottom));
+    /* Увеличен отступ снизу, чтобы контент не уходил под меню */
+    padding-bottom: calc(100px + var(--safe-bottom));
     min-height: 100vh;
   }
 
@@ -100,7 +101,7 @@
   .view.active{display:block;animation:slideIn .3s ease both}
   @keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 
-  /* ИСПРАВЛЕННОЕ МЕНЮ - ЦЕНТРИРУЕТСЯ ВСЕГДА */
+  /* МЕНЮ */
   nav{
     position: fixed;
     bottom: calc(12px + var(--safe-bottom));
@@ -132,21 +133,21 @@
   nav button.active{color:#fff;background:linear-gradient(135deg,rgba(233,69,96,.25),rgba(78,156,255,.25))}
   nav button:active{transform:scale(.92)}
 
-  .schema{display:flex;justify-content:center;gap:24px;margin:8px 0 16px}
-  .figure{position:relative;width:120px;height:240px}
-  .part{
-    position:absolute;border-radius:8px;
-    background:rgba(78,156,255,.12);
-    transition:background .6s, box-shadow .6s;
+  /* НОВАЯ КРАСИВАЯ СХЕМА ТЕЛА */
+  .schema{display:flex;justify-content:center;margin:16px 0 20px}
+  .figure{position:relative;width:160px;height:260px;}
+  .body-svg{width: 100%; height: 100%;}
+  .body-svg path, .body-svg circle {
+    fill: rgba(78,156,255,.08);
+    stroke: rgba(78,156,255,.2);
+    stroke-width: 2;
+    transition: all 0.6s ease;
   }
-  .part.lit{box-shadow:0 0 14px rgba(78,156,255,.55)}
-  .p-chest{left:20px;top:20px;width:80px;height:46px;border-radius:14px}
-  .p-abs  {left:30px;top:70px;width:60px;height:44px;border-radius:10px}
-  .p-arms-l{left:0;top:22px;width:18px;height:80px;border-radius:12px}
-  .p-arms-r{left:102px;top:22px;width:18px;height:80px;border-radius:12px}
-  .p-legs-l{left:24px;top:118px;width:30px;height:104px;border-radius:12px}
-  .p-legs-r{left:66px;top:118px;width:30px;height:104px;border-radius:12px}
-  .p-back{left:36px;top:16px;width:48px;height:12px;border-radius:6px;background:rgba(255,215,0,.15)}
+  .body-svg path.lit, .body-svg circle.lit {
+    fill: rgba(78,156,255,.45);
+    stroke: rgba(78,156,255,.8);
+    filter: drop-shadow(0 0 10px rgba(78,156,255,.6));
+  }
 
   .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .stat{
@@ -263,25 +264,14 @@
 
   button, nav button, .set-item .x, [onclick]{will-change:transform}
   .sound-hint{font-size:10px;color:var(--muted);text-align:center;margin-top:4px;opacity:.6}
-
-  .tg-back{
-    display:none;
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.1);
-    color:var(--text);
-    width:40px;height:40px;padding:0;margin:0;
-    border-radius:50%;font-size:18px;line-height:1;
-    flex:0 0 auto;
-  }
-  body.in-tg.is-subpage .tg-back{display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body class="preload">
 
 <div class="app-container">
   <header>
-    <button class="tg-back" id="tgBack" onclick="goBack()" aria-label="Назад">←</button>
-    <h1>🏋️ Gym Hero</h1>
+    <!-- Кнопка "Назад" удалена -->
+    <h1 style="font-size: 24px;">🏋️</h1> <!-- Убрали текст Gym Hero -->
     <div class="lvl-pill">LVL <b id="hLvl">1</b></div>
   </header>
 
@@ -318,18 +308,18 @@
           <button onclick="addSet()">＋ Записать подход</button>
         </div>
 
-        <div class="card">
+        <div class="card" style="margin-bottom: 30px;">
           <h2>Текущая тренировка <span class="small" id="sessionCount" style="font-weight:400"></span></h2>
           <div id="sessionList"><div class="empty">Пока нет подходов</div></div>
           <div id="sessionXp" class="small" style="text-align:center;margin:10px 0"></div>
-          <button class="gold" onclick="finishSession()">🏁 Закончить тренировку</button>
+          <button class="gold" onclick="finishSession()" style="margin-top: 10px;">🏁 Закончить тренировку</button>
         </div>
       </div>
     </div>
 
     <div class="view" id="v-hero">
       <div class="card" style="text-align:center">
-        <div class="small" style="margin-bottom:8px">Персонаж</div>
+        <div class="small" style="margin-bottom:8px">Профиль</div>
         <div class="ring-wrap">
           <svg width="120" height="120" viewBox="0 0 120 120">
             <defs>
@@ -356,16 +346,34 @@
       </div>
 
       <div class="card">
-        <h2>🧬 Тело</h2>
+        <h2>🧬 Твоё тело</h2>
         <div class="schema">
           <div class="figure">
-            <div class="part p-arms-l" id="fig-arms"></div>
-            <div class="part p-arms-r" id="fig-arms2"></div>
-            <div class="part p-chest"  id="fig-press"></div>
-            <div class="part p-back"   id="fig-back"></div>
-            <div class="part p-abs"    id="fig-core"></div>
-            <div class="part p-legs-l" id="fig-legs"></div>
-            <div class="part p-legs-r" id="fig-legs2"></div>
+            <!-- Красивая SVG схема -->
+            <svg class="body-svg" viewBox="0 0 100 160">
+              <!-- Голова -->
+              <circle cx="50" cy="18" r="12" />
+              
+              <!-- Шея и плечи -->
+              <path d="M42 30 L58 30 L62 38 L38 38 Z" />
+              
+              <!-- Грудь / Жим -->
+              <path id="fig-press" d="M35 38 L65 38 L68 58 L50 65 L32 58 Z" />
+              
+              <!-- Спина (визуально сзади, но накладываем как часть торса) -->
+              <path id="fig-back" d="M40 38 L60 38 L60 45 L40 45 Z" style="fill: rgba(255,215,0,.15); stroke: rgba(255,215,0,.3);" />
+              
+              <!-- Пресс / Кор -->
+              <path id="fig-core" d="M38 60 L62 60 L58 80 L42 80 Z" />
+              
+              <!-- Руки -->
+              <path id="fig-arms" d="M28 40 L22 75 L30 75 L36 40 Z" />
+              <path id="fig-arms2" d="M72 40 L78 75 L70 75 L64 40 Z" />
+              
+              <!-- Ноги -->
+              <path id="fig-legs" d="M40 82 L44 82 L42 140 L32 140 Z" />
+              <path id="fig-legs2" d="M60 82 L56 82 L58 140 L68 140 Z" />
+            </svg>
           </div>
         </div>
         <div id="skills"></div>
@@ -426,7 +434,7 @@
 
   <nav>
     <button class="active" data-v="train"   onclick="switchView('train',this)"><span class="ic">🏋️</span>Тренировка</button>
-    <button data-v="hero"    onclick="switchView('hero',this)"><span class="ic">🦸</span>Персонаж</button>
+    <button data-v="hero"    onclick="switchView('hero',this)"><span class="ic">🦸</span>Ты</button> <!-- Изменено на "Ты" -->
     <button data-v="measures" onclick="switchView('measures',this)"><span class="ic">📏</span>Замеры</button>
     <button data-v="ach"     onclick="switchView('ach',this)"><span class="ic">🏆</span>Достижения</button>
     <button data-v="log"     onclick="switchView('log',this)"><span class="ic">📜</span>История</button>
@@ -571,14 +579,10 @@ function switchView(v, el){
 
   if (inTG && tg.BackButton) {
     if (v === 'train') {
-      document.body.classList.remove('is-subpage');
       tg.BackButton.hide();
     } else {
-      document.body.classList.add('is-subpage');
       tg.BackButton.show();
     }
-  } else {
-    document.body.classList.toggle('is-subpage', v !== 'train');
   }
 
   window.scrollTo({top:0,behavior:'smooth'});
@@ -782,19 +786,23 @@ function renderHero(){
     arms:  ['fig-arms','fig-arms2'],
     core:  ['fig-core'],
   };
+  
+  // Логика закрашивания SVG
   const maxPossible = 10;
   for(const sk in parts){
     const lvl = levelFromXp(state.skills[sk]||0).lvl;
-    const intensity = Math.min(1, lvl/maxPossible);
     parts[sk].forEach(id=>{
       const el = document.getElementById(id);
       if(!el) return;
       if(lvl>1){
         el.classList.add('lit');
-        el.style.background = `rgba(78,156,255,${0.12 + intensity*0.75})`;
+        // Красивое закрашивание в зависимости от уровня
+        el.style.fill = `rgba(78,156,255,${0.3 + Math.min(0.5, lvl*0.05)})`;
+        el.style.stroke = `rgba(78,156,255,${0.6 + Math.min(0.4, lvl*0.04)})`;
       } else {
         el.classList.remove('lit');
-        el.style.background = 'rgba(78,156,255,.12)';
+        el.style.fill = sk === 'pull' ? 'rgba(255,215,0,.15)' : 'rgba(78,156,255,.08)';
+        el.style.stroke = sk === 'pull' ? 'rgba(255,215,0,.3)' : 'rgba(78,156,255,.2)';
       }
     });
   }
