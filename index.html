@@ -12,7 +12,6 @@
     --accent:#e94560; --accent2:#ff6b8a; --gold:#ffd700; --xp:#4e9cff;
     --text:#eef2ff; --muted:#8a94b8; --ok:#3ddc97;
     --r:16px;
-    --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -89,14 +88,12 @@
     padding:8px;display:flex;justify-content:space-around;
     box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:30;
     transform: translateZ(0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
     transition: transform .25s ease;
   }
   nav button{
-    background:none;border:none;color:var(--muted);margin:0;padding:6px 2px;
+    background:none;border:none;color:var(--muted);margin:0;padding:6px 0;
     flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
-    font-size:10px;font-weight:700;border-radius:12px;cursor:pointer;
+    font-size:9px;font-weight:700;border-radius:12px;cursor:pointer;
     transition:color .2s, background .2s, transform .15s;min-width:0;
   }
   nav button .ic{font-size:18px;line-height:1}
@@ -405,7 +402,6 @@
           <button class="ok" onclick="startSession()">▶ Начать тренировку</button>
         </div>
         <div id="streakCard"></div>
-        <div id="questsCard"></div>
       </div>
 
       <div id="trainActive" style="display:none">
@@ -442,6 +438,24 @@
           <div id="sessionXp" class="small" style="text-align:center;margin:10px 0"></div>
           <button class="gold" onclick="finishSession()" style="margin-top:10px;">🏁 Закончить тренировку</button>
         </div>
+      </div>
+    </div>
+
+    <!-- ============ QUESTS ============ -->
+    <div class="view" id="v-quests">
+      <div class="card" style="margin-top:14px;">
+        <h2>👑 Главная цель</h2>
+        <div id="mainQuestBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📅 На эту неделю</h2>
+        <div id="weeklyQuestList"></div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ На сегодня</h2>
+        <div id="dailyQuestList"></div>
       </div>
     </div>
 
@@ -558,9 +572,10 @@
 
   <nav>
     <button class="active" data-v="train" onclick="switchView('train',this)"><span class="ic">🏋️</span>Тренировка</button>
+    <button data-v="quests" onclick="switchView('quests',this)"><span class="ic">🎯</span>Задания</button>
     <button data-v="hero" onclick="switchView('hero',this)"><span class="ic">🦸</span>Ты</button>
     <button data-v="measures" onclick="switchView('measures',this)"><span class="ic">📏</span>Замеры</button>
-    <button data-v="ach" onclick="switchView('ach',this)"><span class="ic">🏆</span>Достижения</button>
+    <button data-v="ach" onclick="switchView('ach',this)"><span class="ic">🏆</span>Призы</button>
     <button data-v="log" onclick="switchView('log',this)"><span class="ic">📜</span>История</button>
   </nav>
 </div>
@@ -573,19 +588,21 @@
 </div>
 
 <script>
+// ===== TELEGRAM WEBAPP =====
 const tg = window.Telegram?.WebApp;
 const inTG = !!tg && !!tg.initData !== undefined && !!tg.platform;
 
 if (inTG) {
-  document.body.classList.add('in-tg');
   try {
-    tg.ready(); tg.expand();
-    tg.setHeaderColor?.('#0b1020'); tg.setBackgroundColor?.('#0b1020');
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor?.('#0b1020');
+    tg.setBackgroundColor?.('#0b1020');
     tg.enableClosingConfirmation?.();
   } catch(e){}
 }
 
-// === клавиатура: скрываем навбар и поджимаем отступы ===
+// === КЛАВИАТУРА ===
 let kbOpen = false;
 function handleKbOpen(open){
   if(open === kbOpen) return;
@@ -647,16 +664,48 @@ const RANKS = [
   {xp:10000, name:'Легенда',  icon:'👑'},
   {xp:25000, name:'Бог железа', icon:'🔥'},
 ];
-const QUESTS_POOL = [
-  {id:'sets3',    title:'3 подхода',           need:3,   reward:30,  calc:(s)=>s.sets.length},
-  {id:'record1',  title:'1 рекорд',            need:1,   reward:50,  calc:(s)=>s.sets.filter(x=>x.record).length},
-  {id:'tonnage2k',title:'2000 кг тоннажа',     need:2000,reward:40,  calc:(s)=>s.sets.reduce((a,x)=>a+x.w*x.r,0)},
-  {id:'xp200',    title:'200 XP за сессию',    need:200, reward:60,  calc:(s)=>s.sets.reduce((a,x)=>a+x.xp,0)},
-  {id:'diff3',    title:'3 разных упражнения', need:3,   reward:40,  calc:(s)=>new Set(s.sets.map(x=>x.ex)).size},
-  {id:'sets8',    title:'8 подходов',          need:8,   reward:70,  calc:(s)=>s.sets.length},
+
+// --- ГЛАВНЫЙ КВЕСТ ---
+const MAIN_QUESTS = [
+  { id:'lose10', title:'Сбросить 10 кг', icon:'📉', type:'weight', target: -10 },
+  { id:'bench100', title:'Пожать 100 кг', icon:'🏋️', type:'press', target: 100 },
+  { id:'squat120', title:'Присед 120 кг', icon:'🦵', type:'legs', target: 120 },
+  { id:'pull15', title:'15 подтягиваний', icon:'🪢', type:'pull', target: 15 },
 ];
 
-const STORAGE = 'prokachka_v3';
+// --- ЕЖЕДНЕВНЫЕ ---
+const DAILY_POOL = [
+  {id:'steps10k', title:'10 000 шагов', need:10000, reward:30, calc:(s)=> (s.meta?.steps || 0)},
+  {id:'sets3', title:'3 подхода', need:3, reward:30, calc:(s)=> s.session ? s.session.sets.length : 0},
+  {id:'record1', title:'Побить 1 рекорд', need:1, reward:50, calc:(s)=> s.session ? s.session.sets.filter(x=>x.record).length : 0},
+  {id:'cal500', title:'Сжечь 500 ккал', need:500, reward:40, calc:(s)=> (s.meta?.calories || 0)},
+  {id:'protein', title:'Съесть норму белка', need:1, reward:20, calc:(s)=> (s.meta?.proteinDone ? 1 : 0)},
+];
+
+// --- ЕЖЕНЕДЕЛЬНЫЕ ---
+const WEEKLY_POOL = [
+  {id:'workouts3', title:'3 тренировки за неделю', need:3, reward:150, calc:(s)=> getWeeklyStat('workouts')},
+  {id:'tonnage10k', title:'Тоннаж 10 000 кг', need:10000, reward:200, calc:(s)=> getWeeklyStat('tonnage')},
+  {id:'deficit5', title:'5 дней в дефиците калорий', need:5, reward:180, calc:(s)=> getWeeklyStat('deficitDays')},
+  {id:'xp2000', title:'Набрать 2000 XP', need:2000, reward:250, calc:(s)=> getWeeklyStat('xp')},
+];
+
+// Вспомогательная функция для подсчета статистики за 7 дней
+function getWeeklyStat(type){
+  const weekAgo = Date.now() - 7*86400000;
+  const logs = state.log.filter(s => {
+    const d = parseDate(s.date);
+    return d && d.getTime() >= weekAgo;
+  });
+  
+  if(type === 'workouts') return new Set(logs.map(s=>s.date)).size;
+  if(type === 'tonnage') return logs.reduce((a,s)=>a + s.w*s.r, 0);
+  if(type === 'xp') return logs.reduce((a,s)=>a + s.xp, 0);
+  if(type === 'deficitDays') return state.meta?.deficitDays || 0;
+  return 0;
+}
+
+const STORAGE = 'prokachka_v4';
 let state = load();
 
 function load(){
@@ -664,10 +713,18 @@ function load(){
     const s = JSON.parse(localStorage.getItem(STORAGE));
     if(s){ ensureStateShape(s); return s; }
   }catch(e){}
-  return { v:3, skills:{}, log:[], measures:[], best:{}, best1rm:{}, name:'Воин', session:null, totalXp:0, achievements:{}, quests:{}, questsDate:'', lastWorkoutDate:'', streak:0, goalWeight:null };
+  return { 
+    v:4, skills:{}, log:[], measures:[], best:{}, best1rm:{}, name:'Воин', 
+    session:null, totalXp:0, achievements:{}, 
+    quests:{}, questsDate:'',           
+    weeklyQuests:{}, weeklyDate:'',     
+    mainQuest: null,                    
+    lastWorkoutDate:'', streak:0, goalWeight:null,
+    meta: { steps:0, calories:0, proteinDone:false, deficitDays:0 }
+  };
 }
 function ensureStateShape(s){
-  s.v=s.v||3;
+  s.v=s.v||4;
   s.skills=s.skills||{}; s.log=s.log||[]; s.measures=s.measures||[];
   s.best=s.best||{}; s.best1rm=s.best1rm||{};
   s.achievements=s.achievements||{};
@@ -675,6 +732,11 @@ function ensureStateShape(s){
   s.streak=s.streak||0; s.lastWorkoutDate=s.lastWorkoutDate||'';
   s.totalXp=s.totalXp||0;
   if(s.goalWeight === undefined) s.goalWeight = null;
+  
+  s.weeklyQuests = s.weeklyQuests || {};
+  s.weeklyDate = s.weeklyDate || '';
+  s.mainQuest = s.mainQuest || null;
+  s.meta = s.meta || { steps:0, calories:0, proteinDone:false, deficitDays:0 };
 }
 function save(){ localStorage.setItem(STORAGE, JSON.stringify(state)); }
 
@@ -776,15 +838,23 @@ function switchView(v, el){
   document.getElementById('v-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if (el) el.classList.add('active');
-  if (inTG && tg.BackButton) { v==='train' ? tg.BackButton.hide() : tg.BackButton.show(); }
+  
+  if (inTG && tg.BackButton) {
+    if (v === 'train') tg.BackButton.hide();
+    else tg.BackButton.show();
+  }
+
   window.scrollTo({top:0,behavior:'smooth'});
   if(v==='hero') renderHero();
   if(v==='ach') renderAch();
   if(v==='log') { renderLog(); renderProgressCharts(); }
   if(v==='measures') renderMeasures();
+  if(v==='quests') renderQuests();
 }
 function goBack(){ haptic(10); sfxClick(); const btn=document.querySelector('nav button[data-v="train"]'); switchView('train',btn); }
-if (inTG && tg.BackButton) tg.BackButton.onClick(()=>goBack());
+if (inTG && tg.BackButton) {
+  tg.BackButton.onClick(()=>goBack());
+}
 
 /* ====== session ====== */
 let supersetOn = false;
@@ -805,7 +875,6 @@ function startSession(){
   resetTimer();
   renderSession();
   onExerciseChange();
-  renderQuests();
 }
 
 function onExerciseChange(){
@@ -866,6 +935,7 @@ function addSet(){
   state.session.sets.push(set);
   save();
   renderSession();
+  renderQuests();
 
   toast('+' + Math.round(xp) + ' XP', record ? 'var(--gold)' : 'var(--ok)');
   haptic(record ? [30,30,30] : 15);
@@ -893,7 +963,7 @@ function removeSet(i){
   haptic(15);
   if(!state.session) return;
   state.session.sets.splice(i,1);
-  save(); renderSession();
+  save(); renderSession(); renderQuests();
 }
 
 function renderSession(){
@@ -924,7 +994,7 @@ function renderSession(){
   document.getElementById('sessionXp').textContent = 'Набрано за сессию: ' + totalXp + ' XP';
 }
 
-/* ====== swipe to delete (с разл. горизонтали/вертикали) ====== */
+/* ====== swipe to delete ====== */
 function attachSwipe(){
   document.querySelectorAll('.set-item').forEach(el=>{
     let startX=0, startY=0, curX=0, swiping=false, direction=null;
@@ -1430,6 +1500,144 @@ function weightChartWithGoal(){
   </div>`;
 }
 
+/* ====== quests ====== */
+function ensureQuests(){
+  const today = new Date().toLocaleDateString();
+  const thisWeek = `${new Date().getFullYear()}-${Math.ceil((new Date().getDate()) / 7)}`;
+  
+  if(state.questsDate !== today){
+    state.questsDate = today;
+    state.quests = {};
+    const dailyPool = [...DAILY_POOL].sort(()=>Math.random()-0.5).slice(0,3);
+    dailyPool.forEach(q=>{ state.quests[q.id] = {done:false}; });
+  }
+  
+  if(state.weeklyDate !== thisWeek){
+    state.weeklyDate = thisWeek;
+    state.weeklyQuests = {};
+    const weeklyPool = [...WEEKLY_POOL].sort(()=>Math.random()-0.5).slice(0,2);
+    weeklyPool.forEach(q=>{ state.weeklyQuests[q.id] = {done:false}; });
+  }
+  save();
+}
+
+function renderQuests(){
+  ensureQuests();
+  renderMainQuest();
+
+  let dailyHtml = '';
+  DAILY_POOL.filter(q=>state.quests[q.id]).forEach(q=>{
+    const st = state.quests[q.id];
+    const prog = q.calc(state); 
+    const pct = Math.min(100, Math.round(prog/q.need*100));
+    const done = st.done || prog >= q.need;
+    
+    if(done && !st.done){ st.done = true; state.totalXp += q.reward; save(); }
+    
+    dailyHtml += `<div class="quest ${done?'done':''}" style="margin-bottom:10px">
+      <div class="q-info">
+        <div class="q-title">${q.title} ${done?'✅':''}</div>
+        <div class="q-prog">${prog} / ${q.need}</div>
+        <div class="q-bar"><div class="q-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="q-reward">+${q.reward} XP</div>
+    </div>`;
+  });
+  const dqEl = document.getElementById('dailyQuestList');
+  if(dqEl) dqEl.innerHTML = dailyHtml || '<div class="small">На сегодня всё выполнено!</div>';
+
+  let weeklyHtml = '';
+  WEEKLY_POOL.filter(q=>state.weeklyQuests[q.id]).forEach(q=>{
+    const st = state.weeklyQuests[q.id];
+    const prog = q.calc(state);
+    const pct = Math.min(100, Math.round(prog/q.need*100));
+    const done = st.done || prog >= q.need;
+    
+    if(done && !st.done){ st.done = true; state.totalXp += q.reward; save(); }
+    
+    weeklyHtml += `<div class="quest ${done?'done':''}" style="margin-bottom:10px">
+      <div class="q-info">
+        <div class="q-title">${q.title} ${done?'✅':''}</div>
+        <div class="q-prog">${prog} / ${q.need}</div>
+        <div class="q-bar"><div class="q-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="q-reward">+${q.reward} XP</div>
+    </div>`;
+  });
+  const wqEl = document.getElementById('weeklyQuestList');
+  if(wqEl) wqEl.innerHTML = weeklyHtml || '<div class="small">На неделю пока нет квестов.</div>';
+}
+
+function renderMainQuest(){
+  const box = document.getElementById('mainQuestBox');
+  if(!box) return;
+
+  if(!state.mainQuest){
+    let html = `<p class="small" style="margin-bottom:10px">Выбери свою главную цель на ближайшие месяцы:</p>`;
+    html += MAIN_QUESTS.map(q => 
+      `<div class="quest" onclick="setMainQuest('${q.id}')" style="cursor:pointer; margin-bottom:8px">
+        <div class="q-info">
+          <div class="q-title">${q.icon} ${q.title}</div>
+        </div>
+      </div>`
+    ).join('');
+    box.innerHTML = html;
+  } else {
+    const q = MAIN_QUESTS.find(x=>x.id === state.mainQuest);
+    if(!q) return;
+    
+    let current = 0, start = 0;
+    if(q.type === 'weight') {
+      const series = getWeightSeries();
+      if(series.length) {
+        current = series[series.length-1].y;
+        start = series[0].y;
+      } else {
+        current = 0; start = 0;
+      }
+      const diff = current - start;
+      const progress = Math.min(100, Math.round((diff / q.target) * 100));
+      
+      box.innerHTML = `
+        <div style="text-align:center; margin-bottom:15px">
+          <div style="font-size:30px">${q.icon}</div>
+          <div style="font-weight:800; font-size:16px">${q.title}</div>
+        </div>
+        <div class="bar" style="height:16px"><div class="fill ok" style="width:${progress}%"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px">
+          <span>Старт: ${start} кг</span>
+          <span>Сейчас: ${current} кг</span>
+        </div>
+        <button class="ghost" style="margin-top:15px" onclick="state.mainQuest=null;save();renderMainQuest()">Сменить цель</button>
+      `;
+    } else {
+      const records = state.log.filter(s => EXERCISES[s.ex].skill === q.type);
+      const best = Math.max(0, ...records.map(r => r.rm1 || 0));
+      const progress = Math.min(100, Math.round((best / q.target) * 100));
+      
+      box.innerHTML = `
+        <div style="text-align:center; margin-bottom:15px">
+          <div style="font-size:30px">${q.icon}</div>
+          <div style="font-weight:800; font-size:16px">${q.title}</div>
+        </div>
+        <div class="bar" style="height:16px"><div class="fill gold" style="width:${progress}%"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px">
+          <span>Рекорд: ${best} кг</span>
+          <span>Цель: ${q.target} кг</span>
+        </div>
+        <button class="ghost" style="margin-top:15px" onclick="state.mainQuest=null;save();renderMainQuest()">Сменить цель</button>
+      `;
+    }
+  }
+}
+
+function setMainQuest(id){
+  state.mainQuest = id;
+  save();
+  renderMainQuest();
+  haptic(15); sfxXp();
+}
+
 /* ====== achievements ====== */
 function renderAch(){
   const records = state.log.filter(s=>s.record).length;
@@ -1563,43 +1771,6 @@ function exerciseLineChart(){
       </svg>
     </div>`;
   }).join('');
-}
-
-/* ====== quests ====== */
-function todayStr(){ return new Date().toLocaleDateString(); }
-function ensureQuests(){
-  const today = todayStr();
-  if(state.questsDate !== today){
-    state.questsDate = today;
-    state.quests = {};
-    const pool = [...QUESTS_POOL].sort(()=>Math.random()-0.5).slice(0,3);
-    pool.forEach(q=>{ state.quests[q.id] = {progress:0, done:false}; });
-    save();
-  }
-}
-function renderQuests(){
-  ensureQuests();
-  const el = document.getElementById('questsCard');
-  if(!el) return;
-  if(!state.session){ el.innerHTML = ''; return; }
-  let html = `<div class="card"><h2>🎯 Ежедневные квесты</h2>`;
-  QUESTS_POOL.filter(q=>state.quests[q.id]).forEach(q=>{
-    const st = state.quests[q.id];
-    const prog = q.calc(state.session);
-    const pct = Math.min(100, Math.round(prog/q.need*100));
-    const done = prog >= q.need;
-    if(done && !st.done){ st.done = true; state.totalXp += q.reward; save(); }
-    html += `<div class="quest ${done?'done':''}">
-      <div class="q-info">
-        <div class="q-title">${q.title} ${done?'✅':''}</div>
-        <div class="q-prog">${prog}/${q.need}</div>
-        <div class="q-bar"><div class="q-bar-fill" style="width:${pct}%"></div></div>
-      </div>
-      <div class="q-reward">+${q.reward} XP</div>
-    </div>`;
-  });
-  html += `</div>`;
-  el.innerHTML = html;
 }
 
 /* ====== share ====== */
