@@ -16,28 +16,17 @@
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%; overflow-x: hidden;}
+  html,body{margin:0;height:100%; overflow-x:hidden}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:radial-gradient(1200px 800px at 20% -10%, #1c2a5e 0%, var(--bg) 55%) fixed;
-    color:var(--text); 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0;
+    color:var(--text);
+    display:flex; flex-direction:column; align-items:center; padding:0;
   }
-  
-  .app-container {
-    width: 100%;
-    max-width: 480px;
-    position: relative;
-    padding-bottom: calc(100px + var(--safe-bottom));
-    min-height: 100vh;
-  }
-
+  .app-container{width:100%;max-width:480px;position:relative;padding-bottom:calc(100px + var(--safe-bottom));min-height:100vh}
   .wrap{padding:14px 14px 0}
 
-  h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .card{
     background:linear-gradient(160deg,var(--card),var(--card2));
     border-radius:var(--r); padding:16px; margin-bottom:14px;
@@ -47,24 +36,23 @@
   }
   @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  select,input,button{
+  select,input,button,textarea{
     width:100%;padding:12px;margin-bottom:10px;border-radius:12px;
     border:1px solid rgba(255,255,255,.08);font-size:16px;
     background:rgba(0,0,0,.25);color:var(--text);
-    transition:border .2s, box-shadow .2s;
-    font-family:inherit;
+    transition:border .2s, box-shadow .2s; font-family:inherit;
   }
-  select:focus,input:focus{outline:none;border-color:var(--xp);box-shadow:0 0 0 3px rgba(78,156,255,.2)}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--xp);box-shadow:0 0 0 3px rgba(78,156,255,.2)}
   button{
     background:linear-gradient(135deg,var(--accent),var(--accent2));
     border:none;font-weight:800;cursor:pointer;color:#fff;
-    transition:transform .1s, filter .2s;
-    letter-spacing:.3px;
+    transition:transform .1s, filter .2s; letter-spacing:.3px;
   }
   button:active{transform:scale(.97)}
   button.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
   button.ok{background:linear-gradient(135deg,#2ecc71,#3ddc97)}
   button.gold{background:linear-gradient(135deg,#f1c40f,#ffd700);color:#221a00}
+  button.danger{background:linear-gradient(135deg,#c0392b,#e74c3c)}
   .row{display:flex;gap:10px}
   .row>*{flex:1}
 
@@ -72,6 +60,8 @@
   .fill{height:100%;border-radius:999px;transition:width .8s cubic-bezier(.2,.9,.2,1)}
   .fill.blue{background:linear-gradient(90deg,#4e9cff,#8ec5ff)}
   .fill.gold{background:linear-gradient(90deg,#f1c40f,#ffd700);box-shadow:0 0 12px rgba(255,215,0,.5)}
+  .fill.ok{background:linear-gradient(90deg,#2ecc71,#3ddc97)}
+  .fill.pink{background:linear-gradient(90deg,#e94560,#ff6b8a)}
 
   .small{font-size:12px;color:var(--muted)}
   .skill{margin-bottom:14px}
@@ -82,65 +72,41 @@
   @keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 
   nav{
-    position: fixed;
-    bottom: calc(12px + var(--safe-bottom));
-    left: 0;
-    right: 0;
-    margin-left: auto;
-    margin-right: auto;
-    width: calc(100% - 24px);
-    max-width: min(456px, calc(100vw - 24px));
-    background: rgba(22,33,62,.95);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 20px;
-    padding: 8px;
-    display: flex;
-    justify-content: space-around;
-    box-shadow: 0 14px 40px rgba(0,0,0,.5);
-    z-index: 30;
+    position:fixed;bottom:calc(12px + var(--safe-bottom));left:0;right:0;
+    margin-left:auto;margin-right:auto;
+    width:calc(100% - 24px);max-width:min(456px, calc(100vw - 24px));
+    background:rgba(22,33,62,.95);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.08);border-radius:20px;
+    padding:8px;display:flex;justify-content:space-around;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:30;
   }
-  
   nav button{
-    background: none; border: none; color: var(--muted); margin: 0; padding: 6px 2px;
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
-    font-size: 10px; font-weight: 700; border-radius: 12px; cursor: pointer;
-    transition: color .2s, background .2s, transform .15s;
-    min-width: 0;
+    background:none;border:none;color:var(--muted);margin:0;padding:6px 2px;
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-size:10px;font-weight:700;border-radius:12px;cursor:pointer;
+    transition:color .2s, background .2s, transform .15s;min-width:0;
   }
-  nav button .ic{font-size: 18px; line-height: 1}
+  nav button .ic{font-size:18px;line-height:1}
   nav button.active{color:#fff;background:linear-gradient(135deg,rgba(233,69,96,.25),rgba(78,156,255,.25))}
   nav button:active{transform:scale(.92)}
 
-  /* === БОЛЬШОЙ БИЦЕПС ВМЕСТО СХЕМЫ === */
-  .big-bicep {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 110px; /* Огромный размер */
-    line-height: 1;
-    margin: 20px 0 30px;
-    filter: drop-shadow(0 10px 30px rgba(233, 69, 96, 0.4)); /* Красное свечение вокруг */
-    animation: floaty 3s ease-in-out infinite;
+  .big-bicep{
+    display:flex;justify-content:center;align-items:center;
+    font-size:110px;line-height:1;margin:20px 0 30px;
+    filter:drop-shadow(0 10px 30px rgba(233,69,96,.4));
+    animation:floaty 3s ease-in-out infinite;
   }
-
-  @keyframes floaty {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
   .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .stat{
-    background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;
-    border:1px solid rgba(255,255,255,.05);
-  }
+  .stat{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.05)}
   .stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
   .stat .v{font-size:20px;font-weight:800;margin-top:2px}
 
   .ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .ach{
     background:rgba(0,0,0,.25);border-radius:14px;padding:12px;
-    border:1px solid rgba(255,255,255,.05); text-align:center;
+    border:1px solid rgba(255,255,255,.05);text-align:center;
     transition:transform .2s, box-shadow .2s;
   }
   .ach.unlocked{border-color:rgba(255,215,0,.4);box-shadow:0 0 20px rgba(255,215,0,.15)}
@@ -148,6 +114,7 @@
   .ach .ttl{font-size:12px;margin-top:6px;font-weight:700}
   .ach .dsc{font-size:10px;color:var(--muted);margin-top:2px}
   .ach.locked{opacity:.35;filter:grayscale(1)}
+  .ach.secret.unlocked{border-color:rgba(233,69,96,.6);box-shadow:0 0 20px rgba(233,69,96,.25)}
 
   .logitem{
     display:flex;justify-content:space-between;gap:10px;
@@ -157,12 +124,40 @@
   .logitem:last-child{border:none}
   .logitem .meta{color:var(--muted);font-size:11px}
 
+  .day-group{margin-bottom:16px}
+  .day-head{
+    font-size:13px;font-weight:800;color:var(--xp);
+    margin:8px 0 6px;display:flex;justify-content:space-between;
+    padding-bottom:6px;border-bottom:1px solid rgba(78,156,255,.2);
+  }
+
   .set-item{
     display:flex;justify-content:space-between;align-items:center;
     background:rgba(0,0,0,.25);padding:10px 12px;border-radius:12px;margin-bottom:8px;
-    animation:fadeUp .25s ease both;
+    animation:fadeUp .25s ease both; position:relative; overflow:hidden;
+    touch-action: pan-y;
+  }
+  .set-item .swipe-inner{
+    display:flex;justify-content:space-between;align-items:center;width:100%;
+    transition:transform .2s ease;
+  }
+  .set-item .del-zone{
+    position:absolute;right:0;top:0;bottom:0;width:80px;
+    background:linear-gradient(90deg,transparent,#e74c3c);
+    display:flex;align-items:center;justify-content:flex-end;
+    padding-right:16px;font-size:20px;color:#fff;opacity:0;
+    transition:opacity .2s;
   }
   .set-item .x{background:none;border:none;color:var(--accent);width:auto;padding:4px 8px;margin:0;font-size:18px;cursor:pointer}
+
+  .ex-history{
+    background:rgba(78,156,255,.08);border:1px solid rgba(78,156,255,.2);
+    border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12px;
+    display:flex;justify-content:space-between;gap:8px;
+  }
+  .ex-history .lbl{color:var(--muted)}
+  .ex-history .val{font-weight:700;color:var(--text)}
+  .ex-history .rec{color:var(--gold)}
 
   #toastLayer{position:fixed;inset:0;pointer-events:none;z-index:50}
   .toast{
@@ -202,46 +197,125 @@
     transition:stroke-dashoffset 1.1s cubic-bezier(.2,.9,.2,1);
     filter:drop-shadow(0 0 6px rgba(255,215,0,.5));
   }
-  .ring-center{
-    position:absolute;inset:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;pointer-events:none;
+  .ring-fill.pulse{animation:ringPulse .8s ease}
+  @keyframes ringPulse{
+    0%{filter:drop-shadow(0 0 6px rgba(255,215,0,.5))}
+    50%{filter:drop-shadow(0 0 20px rgba(255,215,0,1));stroke:url(#ringGrad2)}
+    100%{filter:drop-shadow(0 0 6px rgba(255,215,0,.5))}
   }
-  .ring-center .big{
-    font-size:34px;font-weight:900;color:var(--gold);line-height:1;
-    text-shadow:0 0 20px rgba(255,215,0,.45);
-  }
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .ring-center .big{font-size:34px;font-weight:900;color:var(--gold);line-height:1;text-shadow:0 0 20px rgba(255,215,0,.45)}
+  .ring-center .big.pop{animation:lvlPop .6s cubic-bezier(.2,.9,.2,1)}
+  @keyframes lvlPop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
   .ring-center .lbl{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
 
-  .skeleton{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:12px}
-  .skeleton::after{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
-    animation:shimmer 1.2s infinite;
+  .rank-badge{
+    display:inline-block;padding:4px 12px;border-radius:999px;
+    background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(233,69,96,.2));
+    border:1px solid rgba(255,215,0,.3);font-weight:800;font-size:12px;
+    margin:6px 0;letter-spacing:.5px;
   }
+
+  .skeleton{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:12px}
+  .skeleton::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:shimmer 1.2s infinite}
   @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
   .sk-line{height:14px;margin-bottom:8px;border-radius:8px}
   .sk-line.w60{width:60%}
   .sk-line.w40{width:40%}
 
-  body.preload .card,
-  body.preload nav{opacity:0;transform:translateY(8px)}
-  body.ready .card,
-  body.ready nav{
-    transition:opacity .5s ease, transform .5s ease;
-    opacity:1;transform:none;
-  }
+  body.preload .card,body.preload nav{opacity:0;transform:translateY(8px)}
+  body.ready .card,body.ready nav{transition:opacity .5s ease, transform .5s ease;opacity:1;transform:none}
 
   .empty-state{text-align:center;padding:28px 12px;animation:fadeUp .4s ease both}
-  .empty-state .big-ico{
-    font-size:56px;line-height:1;margin-bottom:10px;
-    animation:floaty 3s ease-in-out infinite;
-  }
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .empty-state .big-ico{font-size:56px;line-height:1;margin-bottom:10px;animation:floaty 3s ease-in-out infinite}
   .empty-state .title{font-size:15px;font-weight:800;margin-bottom:4px}
   .empty-state .hint{font-size:12px;color:var(--muted);max-width:260px;margin:0 auto}
 
-  button, nav button, .set-item .x, [onclick]{will-change:transform}
+  button,nav button,.set-item .x,[onclick]{will-change:transform}
   .sound-hint{font-size:10px;color:var(--muted);text-align:center;margin-top:4px;opacity:.6}
+
+  /* Charts */
+  .chart-wrap{background:rgba(0,0,0,.2);border-radius:12px;padding:12px;margin-bottom:12px}
+  .chart-title{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+  .chart-title b{color:var(--text);font-weight:800}
+  .bar-chart{display:flex;align-items:flex-end;gap:4px;height:100px}
+  .bar-chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bar-chart .b{width:100%;background:linear-gradient(180deg,#4e9cff,#2c5fa8);border-radius:4px 4px 0 0;min-height:2px;transition:height .6s}
+  .bar-chart .b.gold{background:linear-gradient(180deg,#ffd700,#b8860b)}
+  .bar-chart .lbl{font-size:9px;color:var(--muted);white-space:nowrap}
+  svg.line-chart{width:100%;height:120px;display:block}
+  .line-chart .grid{stroke:rgba(255,255,255,.06)}
+  .line-chart .axis{stroke:rgba(255,255,255,.15)}
+  .line-chart .line{stroke:#4e9cff;stroke-width:2;fill:none}
+  .line-chart .line.gold{stroke:#ffd700}
+  .line-chart .dot{fill:#4e9cff}
+  .line-chart .dot.gold{fill:#ffd700}
+  .line-chart .lbl{fill:var(--muted);font-size:8px}
+
+  .muscle-bars .mb-row{margin-bottom:10px}
+  .muscle-bars .mb-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+
+  /* Streak banner */
+  .streak-banner{
+    background:linear-gradient(135deg,rgba(233,69,96,.15),rgba(255,215,0,.1));
+    border:1px solid rgba(233,69,96,.3);border-radius:12px;
+    padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;
+    font-size:13px;animation:fadeUp .3s;
+  }
+  .streak-banner .fire{font-size:22px;animation:floaty 2s infinite}
+  .streak-banner b{color:var(--gold)}
+
+  /* Quests */
+  .quest{
+    background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin-bottom:8px;
+    border:1px solid rgba(255,255,255,.05); display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .quest.done{border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+  .quest .q-info{flex:1}
+  .quest .q-title{font-size:13px;font-weight:700}
+  .quest .q-prog{font-size:11px;color:var(--muted);margin-top:2px}
+  .quest .q-reward{font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap}
+  .quest .q-bar{height:4px;background:rgba(0,0,0,.3);border-radius:2px;margin-top:6px;overflow:hidden}
+  .quest .q-bar-fill{height:100%;background:linear-gradient(90deg,#3ddc97,#2ecc71);border-radius:2px;transition:width .4s}
+
+  /* Bottom sheet */
+  .sheet-backdrop{
+    position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;
+    opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .sheet-backdrop.show{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:101;
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border-radius:20px 20px 0 0;padding:20px 20px calc(20px + var(--safe-bottom));
+    transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.9,.2,1);
+    max-width:480px;margin:0 auto;border-top:1px solid rgba(255,255,255,.08);
+  }
+  .sheet-backdrop.show + .sheet, .sheet.show{transform:translateY(0)}
+  .sheet-handle{width:40px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin:0 auto 16px}
+  .sheet h3{margin:0 0 14px;font-size:16px}
+
+  /* Share card preview */
+  .share-preview{
+    background:linear-gradient(135deg,#16213e,#1b2a4e);
+    border-radius:16px;padding:20px;margin-bottom:14px;text-align:center;
+    border:2px solid rgba(255,215,0,.3);
+  }
+  .share-preview .sp-title{font-size:20px;font-weight:900;color:var(--gold);margin-bottom:12px}
+  .share-preview .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .share-preview .sp-cell{background:rgba(0,0,0,.25);border-radius:10px;padding:8px}
+  .share-preview .sp-k{font-size:10px;color:var(--muted);text-transform:uppercase}
+  .share-preview .sp-v{font-size:18px;font-weight:900;margin-top:2px}
+
+  .checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:10px;color:var(--muted)}
+  .checkbox-row input{width:auto;margin:0;padding:0;accent-color:var(--accent)}
+
+  .rpe-badge{font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(255,107,138,.2);color:var(--accent2);margin-left:4px}
+
+  .badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(78,156,255,.2);color:var(--xp);font-weight:700}
+  .badge.gold{background:rgba(255,215,0,.2);color:var(--gold)}
+
+  .forecast{background:rgba(78,156,255,.08);border:1px solid rgba(78,156,255,.2);border-radius:10px;padding:10px;font-size:12px;margin-top:10px}
 </style>
 </head>
 <body class="preload">
@@ -250,18 +324,21 @@
   <div id="toastLayer"></div>
 
   <div class="wrap">
+    <!-- ============ TRAIN ============ -->
     <div class="view active" id="v-train">
       <div id="trainIdle">
-        <div class="card" style="text-align:center; margin-top: 14px; padding: 20px 16px;">
-          <div class="big-lifter" style="font-size:100px; line-height:1; margin: 20px 0; text-align:center;">🏋️‍♂️</div>
-          <h2 style="justify-content:center;font-size:18px; margin-bottom: 8px;">Готов к тренировке?</h2>
+        <div class="card" style="text-align:center;margin-top:14px;padding:20px 16px;">
+          <div style="font-size:100px;line-height:1;margin:20px 0;text-align:center;">🏋️‍♂️</div>
+          <h2 style="justify-content:center;font-size:18px;margin-bottom:8px;">Готов к тренировке?</h2>
           <p class="small" style="margin:0 0 20px">Нажми «Начать», добавляй подходы, затем «Закончить» — и получи XP.</p>
           <button class="ok" onclick="startSession()">▶ Начать тренировку</button>
         </div>
+        <div id="streakCard"></div>
+        <div id="questsCard"></div>
       </div>
 
       <div id="trainActive" style="display:none">
-        <div class="card" style="margin-top: 14px;">
+        <div class="card" style="margin-top:14px;">
           <h2>⏱ Отдых</h2>
           <div class="timer">
             <div class="t" id="timerVal">1:30</div>
@@ -272,27 +349,31 @@
 
         <div class="card">
           <h2>Добавить подход</h2>
-          <select id="exercise"></select>
+          <select id="exercise" onchange="onExerciseChange()"></select>
+          <div id="exHistory"></div>
           <div class="row">
             <input id="weight" type="number" inputmode="decimal" placeholder="Вес, кг">
             <input id="reps" type="number" inputmode="numeric" placeholder="Повторы">
+            <input id="rpe" type="number" inputmode="numeric" placeholder="RPE 1-10" min="1" max="10">
           </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="superset"> Суперсет (запустить таймер сразу)
+          </label>
           <button onclick="addSet()">＋ Записать подход</button>
         </div>
 
-        <div class="card" style="margin-bottom: 30px;">
+        <div class="card" style="margin-bottom:30px;">
           <h2>Текущая тренировка <span class="small" id="sessionCount" style="font-weight:400"></span></h2>
-          <div id="sessionList">
-            <!-- Тут будет либо большой эмодзи, либо список подходов -->
-          </div>
+          <div id="sessionList"></div>
           <div id="sessionXp" class="small" style="text-align:center;margin:10px 0"></div>
-          <button class="gold" onclick="finishSession()" style="margin-top: 10px;">🏁 Закончить тренировку</button>
+          <button class="gold" onclick="finishSession()" style="margin-top:10px;">🏁 Закончить тренировку</button>
         </div>
       </div>
     </div>
 
+    <!-- ============ HERO ============ -->
     <div class="view" id="v-hero">
-      <div class="card" style="text-align:center; margin-top: 14px;">
+      <div class="card" style="text-align:center;margin-top:14px;">
         <div class="small" style="margin-bottom:8px">Твой профиль</div>
         <div class="ring-wrap">
           <svg width="120" height="120" viewBox="0 0 120 120">
@@ -300,6 +381,10 @@
               <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#ffd700"/>
                 <stop offset="100%" stop-color="#ff6b8a"/>
+              </linearGradient>
+              <linearGradient id="ringGrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff"/>
+                <stop offset="100%" stop-color="#ffd700"/>
               </linearGradient>
             </defs>
             <circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
@@ -314,17 +399,16 @@
         <div style="font-size:15px;font-weight:800;margin:2px 0 10px;cursor:pointer" onclick="rename()">
           <span id="heroName">Воин</span> ✏️
         </div>
+        <div id="heroRank"></div>
         <div class="small" id="heroXp"></div>
+        <div id="heroForecast"></div>
         <div class="sound-hint" style="margin-top:8px">🔊 <span id="soundState">звук вкл</span> · <span style="cursor:pointer;color:var(--xp)" onclick="toggleSound()">переключить</span></div>
-        <button class="ghost" style="margin-top:12px" onclick="shareApp()">📤 Поделиться</button>
+        <button class="ghost" style="margin-top:12px" onclick="openShareSheet()">📤 Поделиться</button>
       </div>
 
       <div class="card">
         <h2>🧬 Твоё тело</h2>
-        
-        <!-- БОЛЬШОЙ БИЦЕПС ВМЕСТО СХЕМЫ -->
         <div class="big-bicep">💪</div>
-        
         <div id="skills"></div>
       </div>
 
@@ -336,11 +420,13 @@
           <div class="stat"><div class="k">Подходов</div><div class="v" id="s-sets">0</div></div>
           <div class="stat"><div class="k">Рекордов</div><div class="v" id="s-rec">0</div></div>
         </div>
+        <div id="volumeByMuscle" style="margin-top:14px"></div>
       </div>
     </div>
 
+    <!-- ============ MEASURES ============ -->
     <div class="view" id="v-measures">
-      <div class="card" style="margin-top: 14px;">
+      <div class="card" style="margin-top:14px;">
         <h2>📏 Новые замеры</h2>
         <div class="row">
           <input id="bodyWeight" type="number" inputmode="decimal" placeholder="Вес тела">
@@ -354,21 +440,31 @@
         <button onclick="saveMeasure()">💾 Сохранить</button>
       </div>
       <div class="card">
+        <h2>📈 Динамика</h2>
+        <div id="measureCharts"></div>
+      </div>
+      <div class="card">
         <h2>История замеров</h2>
         <div id="measureList"><div class="empty">Замеров пока нет</div></div>
       </div>
     </div>
 
+    <!-- ============ ACH ============ -->
     <div class="view" id="v-ach">
-      <div class="card" style="margin-top: 14px;">
+      <div class="card" style="margin-top:14px;">
         <h2>🏆 Достижения</h2>
         <div class="ach-grid" id="achGrid"></div>
       </div>
     </div>
 
+    <!-- ============ LOG ============ -->
     <div class="view" id="v-log">
-      <div class="card" style="margin-top: 14px;">
-        <h2>📜 История подходов</h2>
+      <div class="card" style="margin-top:14px;">
+        <h2>📈 Графики прогресса</h2>
+        <div id="progressCharts"></div>
+      </div>
+      <div class="card">
+        <h2>📜 История по дням</h2>
         <div id="logList"><div class="empty">Пока пусто</div></div>
       </div>
       <div class="card">
@@ -376,18 +472,25 @@
         <button class="ghost" onclick="exportData()">⬇ Экспорт JSON</button>
         <button class="ghost" onclick="document.getElementById('imp').click()">⬆ Импорт JSON</button>
         <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(event)">
-        <button class="ghost" style="color:#ff6b8a" onclick="resetAll()">🗑 Сбросить всё</button>
+        <button class="ghost danger" onclick="openConfirm('Сбросить всё?', 'Все данные будут удалены безвозвратно.', resetAll)">🗑 Сбросить всё</button>
       </div>
     </div>
   </div>
 
   <nav>
-    <button class="active" data-v="train"   onclick="switchView('train',this)"><span class="ic">🏋️</span>Тренировка</button>
-    <button data-v="hero"    onclick="switchView('hero',this)"><span class="ic">🦸</span>Ты</button>
+    <button class="active" data-v="train" onclick="switchView('train',this)"><span class="ic">🏋️</span>Тренировка</button>
+    <button data-v="hero" onclick="switchView('hero',this)"><span class="ic">🦸</span>Ты</button>
     <button data-v="measures" onclick="switchView('measures',this)"><span class="ic">📏</span>Замеры</button>
-    <button data-v="ach"     onclick="switchView('ach',this)"><span class="ic">🏆</span>Достижения</button>
-    <button data-v="log"     onclick="switchView('log',this)"><span class="ic">📜</span>История</button>
+    <button data-v="ach" onclick="switchView('ach',this)"><span class="ic">🏆</span>Достижения</button>
+    <button data-v="log" onclick="switchView('log',this)"><span class="ic">📜</span>История</button>
   </nav>
+</div>
+
+<!-- Bottom sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-handle"></div>
+  <div id="sheetContent"></div>
 </div>
 
 <script>
@@ -397,15 +500,10 @@ const inTG = !!tg && !!tg.initData !== undefined && !!tg.platform;
 if (inTG) {
   document.body.classList.add('in-tg');
   try {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor?.('#0b1020');
-    tg.setBackgroundColor?.('#0b1020');
+    tg.ready(); tg.expand();
+    tg.setHeaderColor?.('#0b1020'); tg.setBackgroundColor?.('#0b1020');
     tg.enableClosingConfirmation?.();
-    
-    tg.onEvent('viewportChanged', () => {
-      document.body.style.height = tg.viewportStableHeight + 'px';
-    });
+    tg.onEvent('viewportChanged', () => { document.body.style.height = tg.viewportStableHeight + 'px'; });
   } catch(e){}
 }
 
@@ -427,16 +525,42 @@ const EXERCISES = {
   'Французский жим':    { skill:'arms',  k:0.9 },
   'Планка (сек)':       { skill:'core',  k:0.3 },
 };
+const RANKS = [
+  {xp:0,     name:'Новичок',  icon:'🌱'},
+  {xp:500,   name:'Атлет',    icon:'🏃'},
+  {xp:2000,  name:'Качок',    icon:'💪'},
+  {xp:5000,  name:'Титан',    icon:'⚡'},
+  {xp:10000, name:'Легенда',  icon:'👑'},
+  {xp:25000, name:'Бог железа', icon:'🔥'},
+];
+const QUESTS_POOL = [
+  {id:'sets3',    title:'3 подхода',           need:3,   reward:30,  calc:(s)=>s.sets.length},
+  {id:'record1',  title:'1 рекорд',            need:1,   reward:50,  calc:(s)=>s.sets.filter(x=>x.record).length},
+  {id:'tonnage2k',title:'2000 кг тоннажа',     need:2000,reward:40,  calc:(s)=>s.sets.reduce((a,x)=>a+x.w*x.r,0)},
+  {id:'xp200',    title:'200 XP за сессию',    need:200, reward:60,  calc:(s)=>s.sets.reduce((a,x)=>a+x.xp,0)},
+  {id:'diff3',    title:'3 разных упражнения', need:3,   reward:40,  calc:(s)=>new Set(s.sets.map(x=>x.ex)).size},
+  {id:'sets8',    title:'8 подходов',          need:8,   reward:70,  calc:(s)=>s.sets.length},
+];
 
-const STORAGE = 'gymhero_v2';
+const STORAGE = 'prokachka_v3';
 let state = load();
 
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(STORAGE));
-    if(s) return s;
+    if(s){ ensureStateShape(s); return s; }
   }catch(e){}
-  return { skills:{}, log:[], measures:[], best:{}, name:'Воин', session:null, totalXp:0, achievements:{} };
+  const fresh = { v:3, skills:{}, log:[], measures:[], best:{}, best1rm:{}, name:'Воин', session:null, totalXp:0, achievements:{}, quests:{}, questsDate:'', lastWorkoutDate:'', streak:0 };
+  return fresh;
+}
+function ensureStateShape(s){
+  s.v=s.v||3;
+  s.skills=s.skills||{}; s.log=s.log||[]; s.measures=s.measures||[];
+  s.best=s.best||{}; s.best1rm=s.best1rm||{};
+  s.achievements=s.achievements||{};
+  s.quests=s.quests||{}; s.questsDate=s.questsDate||'';
+  s.streak=s.streak||0; s.lastWorkoutDate=s.lastWorkoutDate||'';
+  s.totalXp=s.totalXp||0;
 }
 function save(){ localStorage.setItem(STORAGE, JSON.stringify(state)); }
 
@@ -446,53 +570,40 @@ function levelFromXp(xp){
   while(xp>=need){ xp-=need; lvl++; need=xpForLevel(lvl); }
   return { lvl, into:xp, need };
 }
+function SKILLS_COUNT(){ return Object.keys(SKILLS).length; }
+function totalSkillLevels(){ let t=0; for(const k in SKILLS) t += levelFromXp(state.skills[k]||0).lvl; return t; }
 
+/* ====== audio / haptics ====== */
 let audioCtx = null;
 let soundOn = localStorage.getItem('gymhero_sound') !== 'off';
 
 function haptic(ms=12){
   if (inTG && tg.HapticFeedback) {
     try {
-      if (Array.isArray(ms)) {
-        tg.HapticFeedback.notificationOccurred('success');
-      } else if (ms >= 100) {
-        tg.HapticFeedback.notificationOccurred('warning');
-      } else {
-        tg.HapticFeedback.impactOccurred(ms >= 15 ? 'medium' : 'light');
-      }
+      if (Array.isArray(ms)) tg.HapticFeedback.notificationOccurred('success');
+      else if (ms >= 100) tg.HapticFeedback.notificationOccurred('warning');
+      else tg.HapticFeedback.impactOccurred(ms >= 15 ? 'medium' : 'light');
       return;
     } catch(e){}
   }
   if (navigator.vibrate) navigator.vibrate(ms);
 }
-
 function beep(freq=880, dur=0.12, type='sine', vol=0.08){
   if(!soundOn) return;
   try{
     audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = type;
-    o.frequency.value = freq;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
     g.gain.setValueAtTime(vol, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-    o.connect(g).connect(audioCtx.destination);
-    o.start();
-    o.stop(audioCtx.currentTime + dur);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
   }catch(e){}
 }
-function sfxXp(){ beep(1200, .08, 'sine', .06); }
-function sfxRecord(){
-  beep(880, .1, 'triangle', .08);
-  setTimeout(()=>beep(1320, .15, 'triangle', .08), 90);
-}
-function sfxLevelUp(){
-  beep(660, .12, 'triangle', .09);
-  setTimeout(()=>beep(880, .12, 'triangle', .09), 120);
-  setTimeout(()=>beep(1320, .25, 'triangle', .1), 260);
-}
-function sfxClick(){ beep(600, .04, 'square', .03); }
+function sfxXp(){ beep(1200,.08,'sine',.06); }
+function sfxRecord(){ beep(880,.1,'triangle',.08); setTimeout(()=>beep(1320,.15,'triangle',.08),90); }
+function sfxLevelUp(){ beep(660,.12,'triangle',.09); setTimeout(()=>beep(880,.12,'triangle',.09),120); setTimeout(()=>beep(1320,.25,'triangle',.1),260); }
+function sfxClick(){ beep(600,.04,'square',.03); }
 function vibrate(){ haptic(200); }
 
 function toggleSound(){
@@ -504,53 +615,64 @@ function toggleSound(){
   if(soundOn) sfxXp();
 }
 
-function shareApp(){
-  haptic(15); sfxClick();
-  const url = 'https://t.me/share/url?url=' + encodeURIComponent(location.href) +
-              '&text=' + encodeURIComponent('Мой трекер тренировок PROKачка 💪');
-  if (inTG && tg.openTelegramLink) {
-    tg.openTelegramLink(url);
-  } else {
-    window.open(url, '_blank');
-  }
+/* ====== bottom sheet ====== */
+function openSheet(html){
+  document.getElementById('sheetContent').innerHTML = html;
+  document.getElementById('sheetBackdrop').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  haptic(8);
+}
+function closeSheet(){
+  document.getElementById('sheetBackdrop').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
 }
 
-let currentView = 'train';
+function openPrompt(title, defaultValue, onOk){
+  openSheet(`
+    <h3>${title}</h3>
+    <input id="sheetInput" type="text" value="${defaultValue||''}" style="margin-bottom:14px">
+    <div class="row">
+      <button class="ghost" onclick="closeSheet()">Отмена</button>
+      <button onclick="__sheetOk()">OK</button>
+    </div>`);
+  window.__sheetOk = () => {
+    const v = document.getElementById('sheetInput').value;
+    closeSheet();
+    if(v && v.trim()) onOk(v.trim());
+  };
+  setTimeout(()=>{const i=document.getElementById('sheetInput'); if(i){i.focus(); i.select();}},100);
+}
+function openConfirm(title, text, onOk){
+  openSheet(`
+    <h3>${title}</h3>
+    <p class="small" style="margin:0 0 16px">${text}</p>
+    <div class="row">
+      <button class="ghost" onclick="closeSheet()">Отмена</button>
+      <button class="danger" onclick="__confirmOk()">Подтвердить</button>
+    </div>`);
+  window.__confirmOk = () => { closeSheet(); onOk(); };
+}
 
+/* ====== nav ====== */
+let currentView = 'train';
 function switchView(v, el){
   haptic(8); sfxClick();
   currentView = v;
-
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
   document.getElementById('v-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if (el) el.classList.add('active');
-
-  if (inTG && tg.BackButton) {
-    if (v === 'train') {
-      tg.BackButton.hide();
-    } else {
-      tg.BackButton.show();
-    }
-  }
-
+  if (inTG && tg.BackButton) { v==='train' ? tg.BackButton.hide() : tg.BackButton.show(); }
   window.scrollTo({top:0,behavior:'smooth'});
   if(v==='hero') renderHero();
-  if(v==='ach')  renderAch();
-  if(v==='log')  renderLog();
+  if(v==='ach') renderAch();
+  if(v==='log') { renderLog(); renderProgressCharts(); }
   if(v==='measures') renderMeasures();
 }
+function goBack(){ haptic(10); sfxClick(); const btn=document.querySelector('nav button[data-v="train"]'); switchView('train',btn); }
+if (inTG && tg.BackButton) tg.BackButton.onClick(()=>goBack());
 
-function goBack(){
-  haptic(10); sfxClick();
-  const btn = document.querySelector('nav button[data-v="train"]');
-  switchView('train', btn);
-}
-
-if (inTG && tg.BackButton) {
-  tg.BackButton.onClick(() => goBack());
-}
-
+/* ====== session ====== */
 function startSession(){
   haptic(20); sfxClick();
   state.session = { sets:[], started: Date.now() };
@@ -559,13 +681,52 @@ function startSession(){
   document.getElementById('trainActive').style.display='block';
   resetTimer();
   renderSession();
+  onExerciseChange();
+}
+
+function onExerciseChange(){
+  const ex = document.getElementById('exercise').value;
+  const histEl = document.getElementById('exHistory');
+  if(!ex){ histEl.innerHTML=''; return; }
+  // история
+  const past = state.log.filter(s=>s.ex===ex);
+  const last = past[0];
+  const bestVol = state.best[ex]||0;
+  const best1rm = state.best1rm[ex]||0;
+
+  let html = '';
+  if(last){
+    html += `<div class="ex-history"><span><span class="lbl">Прошлый раз:</span> <span class="val">${last.w} кг × ${last.r}</span> <span class="small">(${last.date})</span></span></div>`;
+  } else {
+    html += `<div class="ex-history"><span class="lbl">Прошлый раз: —</span></div>`;
+  }
+  if(bestVol>0){
+    html += `<div class="ex-history"><span><span class="lbl">Рекорд объёма:</span> <span class="val rec">${bestVol} кг</span></span></div>`;
+  }
+  if(best1rm>0){
+    html += `<div class="ex-history"><span><span class="lbl">Рекорд 1RM:</span> <span class="val rec">${best1rm} кг</span></span></div>`;
+  }
+  histEl.innerHTML = html;
+
+  // автоподстановка веса
+  const wInput = document.getElementById('weight');
+  if(last && !wInput.value){
+    let suggested = last.w;
+    if(last.r >= 8) suggested = Math.round((last.w + 2.5) * 2) / 2;
+    wInput.value = suggested;
+    wInput.placeholder = `Вес, кг (было ${last.w})`;
+  } else if(!last){
+    wInput.placeholder = 'Вес, кг';
+  }
 }
 
 function addSet(){
   const ex = document.getElementById('exercise').value;
   const w  = parseFloat(document.getElementById('weight').value);
   const r  = parseInt(document.getElementById('reps').value);
+  const rpe = parseInt(document.getElementById('rpe').value) || 0;
   if(!w || !r){ toast('Заполни вес и повторы','#ff6b8a'); haptic(30); return; }
+  if(rpe && (rpe<1 || rpe>10)){ toast('RPE должен быть 1–10','#ff6b8a'); haptic(30); return; }
 
   const info = EXERCISES[ex];
   let xp = w * r * info.k;
@@ -574,7 +735,13 @@ function addSet(){
   let record = false;
   if(vol > best){ xp *= 2; state.best[ex] = vol; record = true; }
 
-  const set = { ex, w, r, xp: Math.round(xp), record };
+  // 1RM Epley
+  const rm1 = Math.round(w * (1 + r/30) * 10) / 10;
+  let record1rm = false;
+  if(rm1 > (state.best1rm[ex]||0)){ state.best1rm[ex] = rm1; record1rm = true; }
+  if(record1rm) record = true;
+
+  const set = { ex, w, r, rpe, xp: Math.round(xp), record, rm1, date: new Date().toLocaleDateString() };
   state.session.sets.push(set);
   save();
   renderSession();
@@ -583,8 +750,17 @@ function addSet(){
   haptic(record ? [30,30,30] : 15);
   if (record) { confetti(); sfxRecord(); } else { sfxXp(); }
 
+  if(record1rm && rm1>0) setTimeout(()=>toast('1RM: '+rm1+' кг','var(--gold)'), 400);
+
   document.getElementById('weight').value = '';
   document.getElementById('reps').value = '';
+  document.getElementById('rpe').value = '';
+
+  // суперсет → запуск таймера
+  if(document.getElementById('superset').checked){
+    resetTimer();
+    toggleTimer();
+  }
 }
 
 function removeSet(i){
@@ -598,51 +774,96 @@ function renderSession(){
   const s = state.session;
   if(!s){ return; }
   const list = document.getElementById('sessionList');
-  
-  // Если подходов нет — показываем огромный эмодзи 🏋️‍♂️
   if(!s.sets.length){
-    list.innerHTML = `
-      <div style="text-align:center; padding: 30px 0;">
-        <div style="font-size: 80px; line-height: 1; animation: floaty 3s ease-in-out infinite;">🏋️‍♂️</div>
-      </div>`;
+    list.innerHTML = `<div style="text-align:center;padding:30px 0;"><div style="font-size:80px;line-height:1;animation:floaty 3s ease-in-out infinite;">🏋️‍♂️</div></div>`;
   } else {
     list.innerHTML = s.sets.map((set,i)=>
-      `<div class="set-item">
-         <div>
-           <div style="font-weight:700">${set.ex}</div>
-           <div class="small">${set.w} кг × ${set.r} ${set.record?'🏆':''}</div>
-         </div>
-         <div style="display:flex;align-items:center;gap:6px">
-           <span class="small" style="color:var(--ok)">+${set.xp} XP</span>
-           <button class="x" onclick="removeSet(${i})">✕</button>
+      `<div class="set-item" data-idx="${i}">
+         <div class="del-zone">🗑</div>
+         <div class="swipe-inner">
+           <div>
+             <div style="font-weight:700">${set.ex} ${set.record?'🏆':''}${set.rpe?`<span class="rpe-badge">RPE ${set.rpe}</span>`:''}</div>
+             <div class="small">${set.w} кг × ${set.r}${set.rm1?` · 1RM ${set.rm1}`:''}</div>
+           </div>
+           <div style="display:flex;align-items:center;gap:6px">
+             <span class="small" style="color:var(--ok)">+${set.xp} XP</span>
+             <button class="x" onclick="removeSet(${i})">✕</button>
+           </div>
          </div>
        </div>`).join('');
+    attachSwipe();
   }
   const totalXp = s.sets.reduce((a,x)=>a+x.xp,0);
   document.getElementById('sessionCount').textContent = '· '+s.sets.length+' подходов';
   document.getElementById('sessionXp').textContent = 'Набрано за сессию: ' + totalXp + ' XP';
 }
 
+/* ====== swipe to delete ====== */
+function attachSwipe(){
+  document.querySelectorAll('.set-item').forEach(el=>{
+    let startX=0, curX=0, swiping=false;
+    const inner = el.querySelector('.swipe-inner');
+    const delZone = el.querySelector('.del-zone');
+    const idx = parseInt(el.dataset.idx);
+    el.addEventListener('touchstart', e=>{
+      startX = e.touches[0].clientX; swiping=true; curX=0;
+      inner.style.transition='none';
+    }, {passive:true});
+    el.addEventListener('touchmove', e=>{
+      if(!swiping) return;
+      curX = e.touches[0].clientX - startX;
+      if(curX < 0){
+        const shift = Math.max(curX, -90);
+        inner.style.transform = `translateX(${shift}px)`;
+        delZone.style.opacity = Math.min(-curX/60, 1);
+      }
+    }, {passive:true});
+    el.addEventListener('touchend', ()=>{
+      swiping=false;
+      inner.style.transition='transform .2s ease';
+      if(curX < -60){
+        inner.style.transform = 'translateX(-100px)';
+        setTimeout(()=>{ removeSet(idx); }, 180);
+        haptic(20);
+      } else {
+        inner.style.transform = 'translateX(0)';
+        delZone.style.opacity = 0;
+      }
+    });
+  });
+}
+
+/* ====== finish session ====== */
 function finishSession(){
   const s = state.session;
   if(!s || !s.sets.length){ toast('Нет подходов','#ff6b8a'); haptic(30); return; }
 
-  const prevTotalLevels = totalSkillLevels();
-  const prevHeroLvl = Math.floor(prevTotalLevels/SKILLS_COUNT())+1;
+  const prevHeroLvl = Math.floor(totalSkillLevels()/SKILLS_COUNT())+1;
+  const today = new Date().toLocaleDateString();
 
   s.sets.forEach(set=>{
     const info = EXERCISES[set.ex];
     state.skills[info.skill] = (state.skills[info.skill]||0) + set.xp;
     state.totalXp += set.xp;
     state.log.unshift({
-      date: new Date().toLocaleDateString(),
-      ex:set.ex, w:set.w, r:set.r, xp:set.xp, record:set.record
+      date: today, ex:set.ex, w:set.w, r:set.r, rpe:set.rpe,
+      xp:set.xp, record:set.record, rm1:set.rm1
     });
   });
 
-  const newTotalLevels = totalSkillLevels();
-  const newHeroLvl = Math.floor(newTotalLevels/SKILLS_COUNT())+1;
+  // стрик
+  const last = state.lastWorkoutDate;
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  const yStr = yesterday.toLocaleDateString();
+  if(last === today){ /* уже сегодня */ }
+  else if(last === yStr){ state.streak = (state.streak||0)+1; }
+  else { state.streak = 1; }
+  state.lastWorkoutDate = today;
 
+  // квесты
+  updateQuestsAfterSession(s);
+
+  const newHeroLvl = Math.floor(totalSkillLevels()/SKILLS_COUNT())+1;
   state.session = null;
   save();
 
@@ -650,40 +871,35 @@ function finishSession(){
   document.getElementById('trainActive').style.display='none';
 
   if(newHeroLvl > prevHeroLvl){
-    levelUpFlash();
-    sfxLevelUp();
-    toast('LEVEL UP!', 'var(--gold)');
+    levelUpFlash(); sfxLevelUp();
+    setTimeout(()=>toast('LEVEL UP!','var(--gold)'),200);
     confetti(60);
+    const ring = document.getElementById('ringFill');
+    if(ring){ ring.classList.add('pulse'); setTimeout(()=>ring.classList.remove('pulse'),900); }
   } else {
     sfxRecord();
-    toast('Тренировка завершена!', 'var(--gold)');
+    toast('Тренировка завершена!','var(--gold)');
   }
-  renderHero();
+  renderHero(); renderQuests();
 }
 
-function totalSkillLevels(){
-  let t=0;
-  for(const k in SKILLS){ t += levelFromXp(state.skills[k]||0).lvl; }
-  return t;
-}
-function SKILLS_COUNT(){ return Object.keys(SKILLS).length; }
-
+/* ====== timer ====== */
 let timerInt=null, timerLeft=90, timerRunning=false;
 function fmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function resetTimer(){
   clearInterval(timerInt); timerRunning=false; timerLeft=90;
-  document.getElementById('timerVal').textContent = fmt(timerLeft);
-  document.getElementById('timerBtn').textContent = 'Старт';
+  const v=document.getElementById('timerVal'); if(v) v.textContent=fmt(timerLeft);
+  const b=document.getElementById('timerBtn'); if(b) b.textContent='Старт';
 }
 function toggleTimer(){
   haptic(10);
   if(timerRunning){
     clearInterval(timerInt); timerRunning=false;
-    document.getElementById('timerBtn').textContent = 'Старт';
+    document.getElementById('timerBtn').textContent='Старт';
     return;
   }
   timerRunning=true;
-  document.getElementById('timerBtn').textContent = 'Пауза';
+  document.getElementById('timerBtn').textContent='Пауза';
   timerInt = setInterval(()=>{
     timerLeft--;
     if(timerLeft<=0){
@@ -691,20 +907,20 @@ function toggleTimer(){
       document.getElementById('timerVal').textContent='0:00';
       document.getElementById('timerBtn').textContent='Старт';
       toast('Отдых закончен!','var(--ok)');
-      vibrate();
-      sfxLevelUp();
+      vibrate(); sfxLevelUp();
       return;
     }
     document.getElementById('timerVal').textContent = fmt(timerLeft);
   },1000);
 }
 
+/* ====== hero render ====== */
 function renderHero(){
-  let html='', totalLevels=0, maxLvl=0;
+  let html='', totalLevels=0;
   for(const key in SKILLS){
     const xp = state.skills[key]||0;
     const {lvl,into,need} = levelFromXp(xp);
-    totalLevels += lvl; maxLvl=Math.max(maxLvl,lvl);
+    totalLevels += lvl;
     const pct = Math.round(into/need*100);
     html += `<div class="skill">
       <div class="top"><span>${SKILLS[key].icon} ${SKILLS[key].name}</span>
@@ -721,37 +937,109 @@ function renderHero(){
   const pct = rem / SKILLS_COUNT();
   const circumference = 2 * Math.PI * 52;
   const ring = document.getElementById('ringFill');
-  if(ring){
-    ring.style.strokeDashoffset = circumference * (1 - pct);
-  }
+  if(ring) ring.style.strokeDashoffset = circumference * (1 - pct);
+
   document.getElementById('heroXp').textContent =
     `Прокачано навыков: ${totalLevels} · до ${heroLvl+1} ур. ещё ${SKILLS_COUNT()-rem}`;
 
+  // rank
+  const rank = RANKS.filter(r=>state.totalXp>=r.xp).pop() || RANKS[0];
+  const nextRank = RANKS.find(r=>r.xp>state.totalXp);
+  document.getElementById('heroRank').innerHTML =
+    `<span class="rank-badge">${rank.icon} ${rank.name}</span>` +
+    (nextRank?`<div class="small" style="margin-top:4px">до «${nextRank.name}»: ${nextRank.xp-state.totalXp} XP</div>`:'');
+
+  // forecast
+  const recentDays = new Set(state.log.filter(s=>{
+    const d = parseDate(s.date); return d && (Date.now()-d.getTime()) < 14*86400000;
+  }).map(s=>s.date));
+  if(recentDays.size >= 2 && state.log.length){
+    const xpPerDay = state.log.slice(0,50).reduce((a,s)=>a+s.xp,0) / Math.max(1, Math.min(14, recentDays.size));
+    const daysToNext = Math.ceil((nextRank? nextRank.xp-state.totalXp : 0) / Math.max(1,xpPerDay));
+    if(nextRank && daysToNext>0 && daysToNext<365){
+      document.getElementById('heroForecast').innerHTML =
+        `<div class="forecast">📈 При темпе ~${Math.round(xpPerDay)} XP/день ты достигнешь «${nextRank.name}» за ~${daysToNext} дн.</div>`;
+    } else document.getElementById('heroForecast').innerHTML='';
+  } else document.getElementById('heroForecast').innerHTML='';
+
+  // stats
   const records = state.log.filter(s=>s.record).length;
   const days = new Set(state.log.map(s=>s.date)).size;
   document.getElementById('s-xp').textContent  = Math.round(state.totalXp||0);
   document.getElementById('s-days').textContent = days;
   document.getElementById('s-sets').textContent = state.log.length;
   document.getElementById('s-rec').textContent  = records;
+
+  renderVolumeByMuscle();
+  renderStreak();
 }
 
-function rename(){
-  haptic(8);
-  const n = prompt('Имя персонажа:', state.name);
-  if(n && n.trim()){ state.name=n.trim(); save(); renderHero(); }
+function parseDate(str){
+  if(!str) return null;
+  const parts = str.split('.');
+  if(parts.length!==3) return null;
+  return new Date(parts[2], parts[1]-1, parts[0]);
 }
 
+function renderVolumeByMuscle(){
+  const weekAgo = Date.now() - 7*86400000;
+  const bySkill = {};
+  for(const k in SKILLS) bySkill[k] = 0;
+  state.log.forEach(s=>{
+    const d = parseDate(s.date);
+    if(!d || d.getTime() < weekAgo) return;
+    const info = EXERCISES[s.ex]; if(!info) return;
+    bySkill[info.skill] += s.w * s.r;
+  });
+  const max = Math.max(1, ...Object.values(bySkill));
+  let html = '<div class="muscle-bars"><div class="small" style="margin-bottom:8px">Объём за 7 дней по группам</div>';
+  for(const k in SKILLS){
+    const v = bySkill[k];
+    const pct = Math.round(v/max*100);
+    html += `<div class="mb-row">
+      <div class="mb-top"><span>${SKILLS[k].icon} ${SKILLS[k].name}</span><span class="small">${v} кг</span></div>
+      <div class="bar"><div class="fill ok" style="width:${pct}%"></div></div>
+    </div>`;
+  }
+  html += '</div>';
+  document.getElementById('volumeByMuscle').innerHTML = html;
+}
+
+function renderStreak(){
+  const el = document.getElementById('streakCard');
+  if(!el) return;
+  const days = state.streak || 0;
+  const last = state.lastWorkoutDate;
+  let banner = '';
+  if(days >= 2){
+    banner = `<div class="streak-banner"><span class="fire">🔥</span><div>Стрик: <b>${days} ${plural(days,'день','дня','дней')}</b> подряд! Не разрывай цепочку.</div></div>`;
+  } else if(last){
+    const d = parseDate(last);
+    if(d){
+      const diff = Math.floor((Date.now()-d.getTime())/86400000);
+      if(diff >= 3){
+        banner = `<div class="streak-banner"><span class="fire">⏰</span><div>Ты не тренировался <b>${diff} ${plural(diff,'день','дня','дней')}</b>. Пора вернуться!</div></div>`;
+      }
+    }
+  }
+  el.innerHTML = banner;
+}
+function plural(n,one,few,many){
+  const m = n%100; if(m>=11&&m<=14) return many;
+  const k = n%10;
+  if(k===1) return one;
+  if(k>=2&&k<=4) return few;
+  return many;
+}
+
+function rename(){ openPrompt('Имя персонажа', state.name, v=>{ state.name=v; save(); renderHero(); }); }
+
+/* ====== measures ====== */
 function saveMeasure(){
   haptic(15);
   const v = id => parseFloat(document.getElementById(id).value)||0;
-  const m = {
-    date: new Date().toLocaleDateString(),
-    body:v('bodyWeight'), chest:v('chest'), waist:v('waist'),
-    biceps:v('biceps'), thighs:v('thighs')
-  };
-  if(!m.body && !m.chest && !m.waist && !m.biceps && !m.thighs){
-    toast('Заполни хотя бы одно поле','#ff6b8a'); return;
-  }
+  const m = { date: new Date().toLocaleDateString(), body:v('bodyWeight'), chest:v('chest'), waist:v('waist'), biceps:v('biceps'), thighs:v('thighs') };
+  if(!m.body && !m.chest && !m.waist && !m.biceps && !m.thighs){ toast('Заполни хотя бы одно поле','#ff6b8a'); return; }
   state.measures.push(m);
   save();
   ['bodyWeight','chest','waist','biceps','thighs'].forEach(id=>document.getElementById(id).value='');
@@ -762,32 +1050,61 @@ function saveMeasure(){
 
 function renderMeasures(){
   const el = document.getElementById('measureList');
+  const chartEl = document.getElementById('measureCharts');
   if(!state.measures.length){
-    el.innerHTML = `
-      <div class="empty-state">
-        <div class="big-ico">📏</div>
-        <div class="title">Замеров пока нет</div>
-        <div class="hint">Заполни хотя бы вес и обхват талии — и увидишь динамику через недели.</div>
-      </div>`;
+    el.innerHTML = `<div class="empty-state"><div class="big-ico">📏</div><div class="title">Замеров пока нет</div><div class="hint">Заполни хотя бы вес и обхват талии — и увидишь динамику через недели.</div></div>`;
+    chartEl.innerHTML = `<div class="empty">Добавь 2+ замера для графика</div>`;
     return;
   }
   el.innerHTML = state.measures.slice().reverse().map(m=>`
-    <div class="logitem">
-      <div>
-        <div style="font-weight:700">${m.date}</div>
-        <div class="meta">
-          вес ${m.body||'-'} · грудь ${m.chest||'-'} · талия ${m.waist||'-'} ·
-          бицепс ${m.biceps||'-'} · бедро ${m.thighs||'-'}
-        </div>
-      </div>
-    </div>`).join('');
+    <div class="logitem"><div>
+      <div style="font-weight:700">${m.date}</div>
+      <div class="meta">вес ${m.body||'-'} · грудь ${m.chest||'-'} · талия ${m.waist||'-'} · бицепс ${m.biceps||'-'} · бедро ${m.thighs||'-'}</div>
+    </div></div>`).join('');
+
+  if(state.measures.length >= 2){
+    chartEl.innerHTML =
+      lineChart(state.measures, 'body', 'Вес тела') +
+      lineChart(state.measures, 'waist', 'Талия') +
+      lineChart(state.measures, 'biceps', 'Бицепс');
+  } else chartEl.innerHTML = `<div class="empty">Добавь 2+ замера для графика</div>`;
 }
 
+function lineChart(arr, field, title){
+  const pts = arr.map(m=>({x:m.date, y:m[field]||0})).filter(p=>p.y>0);
+  if(pts.length < 2) return '';
+  const W=300,H=110,P=20;
+  const ys = pts.map(p=>p.y);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const range = (maxY-minY)||1;
+  const xs = pts.map((_,i)=>P + i*(W-2*P)/(pts.length-1));
+  const ysC = pts.map(p=>H-P - (p.y-minY)/range*(H-2*P));
+  const path = xs.map((x,i)=>`${i?'L':'M'}${x.toFixed(1)},${ysC[i].toFixed(1)}`).join(' ');
+  const dots = xs.map((x,i)=>`<circle class="dot" cx="${x.toFixed(1)}" cy="${ysC[i].toFixed(1)}" r="2.5"/>`).join('');
+  const last = pts[pts.length-1].y;
+  return `<div class="chart-wrap">
+    <div class="chart-title"><span>${title}</span><b>${last}</b></div>
+    <svg class="line-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <line class="axis" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/>
+      <line class="axis" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/>
+      <path class="line" d="${path}"/>
+      ${dots}
+    </svg>
+  </div>`;
+}
+
+/* ====== achievements ====== */
 function renderAch(){
   const records = state.log.filter(s=>s.record).length;
   const days = new Set(state.log.map(s=>s.date)).size;
   const maxLvl = Math.max(0,...Object.keys(SKILLS).map(k=>levelFromXp(state.skills[k]||0).lvl));
   const totalXp = state.totalXp||0;
+  const totalTonnage = state.log.reduce((a,s)=>a+s.w*s.r,0);
+  const maxStreak = state.streak||0;
+  const hasRpe = state.log.some(s=>s.rpe);
+  const hasSuperset = state.achievements.usedSuperset;
+  const earlyBird = state.log.some(s=>state.achievements.earlyBirdDate===s.date);
+  const nightOwl = state.log.some(s=>state.achievements.nightOwlDate===s.date);
 
   const list = [
     ['🥇','Первая тренировка','Закончи сессию', state.log.length>=1],
@@ -795,37 +1112,279 @@ function renderAch(){
     ['💯','10 000 XP','Накопи суммарно', totalXp>=10000],
     ['🏆','5 рекордов','Побей 5 личных максимумов', records>=5],
     ['🗡️','5 уровень навыка','Доведи любой до 5 ур.', maxLvl>=5],
-    ['💪','10 000 кг объёма','Суммарный тоннаж', (state.log.reduce((a,s)=>a+s.w*s.r,0))>=10000],
+    ['💪','10 000 кг объёма','Суммарный тоннаж', totalTonnage>=10000],
+    ['🔥','Стрик 7 дней','7 дней подряд', maxStreak>=7],
+    ['🎯','RPE-практик','Запиши подход с RPE', hasRpe],
+    ['⚡','Суперсетчик','Используй суперсет', !!hasSuperset],
+    ['🌅','Ранняя пташка','Тренировка до 7:00', !!earlyBird, true],
+    ['🌙','Ночной волк','Тренировка после 22:00', !!nightOwl, true],
+    ['🏋️','Тонна','1000 кг за одну тренировку', state.log.some(()=>false) || false, true],
   ];
-  document.getElementById('achGrid').innerHTML = list.map(a=>`
-    <div class="ach ${a[3]?'unlocked':'locked'}">
+
+  document.getElementById('achGrid').innerHTML = list.map(a=>{
+    const unlocked = a[3];
+    const secret = a[4];
+    if(secret && !unlocked){
+      return `<div class="ach secret locked"><div class="ico">❓</div><div class="ttl">???</div><div class="dsc">Секретное</div></div>`;
+    }
+    return `<div class="ach ${unlocked?'unlocked':'locked'} ${secret?'secret':''}">
       <div class="ico">${a[0]}</div>
       <div class="ttl">${a[1]}</div>
       <div class="dsc">${a[2]}</div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
+/* ====== log ====== */
 function renderLog(){
   const el = document.getElementById('logList');
   if(!state.log.length){
-    el.innerHTML = `
-      <div class="empty-state">
-        <div class="big-ico">📜</div>
-        <div class="title">История пуста</div>
-        <div class="hint">Заверши первую тренировку — и здесь появятся все подходы с XP.</div>
-      </div>`;
+    el.innerHTML = `<div class="empty-state"><div class="big-ico">📜</div><div class="title">История пуста</div><div class="hint">Заверши первую тренировку — и здесь появятся все подходы с XP.</div></div>`;
     return;
   }
-  el.innerHTML = state.log.slice(0,50).map(s=>`
-    <div class="logitem">
-      <div>
-        <div style="font-weight:700">${s.ex}</div>
-        <div class="meta">${s.date} · ${s.w} кг × ${s.r}</div>
-      </div>
-      <div style="color:${s.record?'var(--gold)':'var(--ok)'};font-weight:700">+${s.xp} XP${s.record?' 🏆':''}</div>
-    </div>`).join('');
+  // группировка по датам
+  const groups = {};
+  state.log.slice(0,200).forEach(s=>{ (groups[s.date]=groups[s.date]||[]).push(s); });
+  const sortedDates = Object.keys(groups).sort((a,b)=>parseDate(b)-parseDate(a));
+  el.innerHTML = sortedDates.map(date=>{
+    const items = groups[date];
+    const totalXp = items.reduce((a,s)=>a+s.xp,0);
+    return `<div class="day-group">
+      <div class="day-head"><span>📅 ${date}</span><span>+${totalXp} XP</span></div>
+      ${items.map(s=>`<div class="logitem">
+        <div>
+          <div style="font-weight:700">${s.ex} ${s.rpe?`<span class="rpe-badge">RPE ${s.rpe}</span>`:''}</div>
+          <div class="meta">${s.w} кг × ${s.r}${s.rm1?` · 1RM ${s.rm1}`:''}</div>
+        </div>
+        <div style="color:${s.record?'var(--gold)':'var(--ok)'};font-weight:700">+${s.xp} XP${s.record?' 🏆':''}</div>
+      </div>`).join('')}
+    </div>`;
+  }).join('');
 }
 
+/* ====== progress charts ====== */
+function renderProgressCharts(){
+  const el = document.getElementById('progressCharts');
+  if(!state.log.length){ el.innerHTML = `<div class="empty">Нужно минимум 1 тренировка</div>`; return; }
+
+  // последние 14 дней — тоннаж и XP
+  const days = [];
+  for(let i=13;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    days.push(d.toLocaleDateString());
+  }
+  const tonnage = days.map(d=> state.log.filter(s=>s.date===d).reduce((a,s)=>a+s.w*s.r,0));
+  const xps = days.map(d=> state.log.filter(s=>s.date===d).reduce((a,s)=>a+s.xp,0));
+
+  const maxT = Math.max(1,...tonnage);
+  const maxX = Math.max(1,...xps);
+
+  el.innerHTML = `
+    <div class="chart-wrap">
+      <div class="chart-title"><span>Тоннаж по дням (14 дн)</span><b>${tonnage.reduce((a,b)=>a+b,0)} кг</b></div>
+      <div class="bar-chart">${days.map((d,i)=>{
+        const h = Math.round(tonnage[i]/maxT*100);
+        return `<div class="col"><div class="b gold" style="height:${h}%"></div><div class="lbl">${d.split('.')[0]}</div></div>`;
+      }).join('')}</div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title"><span>XP по дням (14 дн)</span><b>${xps.reduce((a,b)=>a+b,0)}</b></div>
+      <div class="bar-chart">${days.map((d,i)=>{
+        const h = Math.round(xps[i]/maxX*100);
+        return `<div class="col"><div class="b" style="height:${h}%"></div><div class="lbl">${d.split('.')[0]}</div></div>`;
+      }).join('')}</div>
+    </div>
+    ${exerciseLineChart()}
+  `;
+}
+
+function exerciseLineChart(){
+  // прогресс 1RM по топ-упражнениям
+  const byEx = {};
+  state.log.forEach(s=>{
+    if(!s.rm1) return;
+    (byEx[s.ex]=byEx[s.ex]||[]).push({date:s.date, y:s.rm1});
+  });
+  const topEx = Object.entries(byEx).sort((a,b)=>b[1].length-a[1].length).slice(0,3);
+  if(!topEx.length) return '';
+  return topEx.map(([ex,pts])=>{
+    const arr = pts.slice(-10);
+    if(arr.length<2) return '';
+    const W=300,H=110,P=20;
+    const ys = arr.map(p=>p.y);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const range = (maxY-minY)||1;
+    const xs = arr.map((_,i)=>P + i*(W-2*P)/(arr.length-1));
+    const ysC = arr.map(p=>H-P - (p.y-minY)/range*(H-2*P));
+    const path = xs.map((x,i)=>`${i?'L':'M'}${x.toFixed(1)},${ysC[i].toFixed(1)}`).join(' ');
+    const dots = xs.map((x,i)=>`<circle class="dot gold" cx="${x.toFixed(1)}" cy="${ysC[i].toFixed(1)}" r="2.5"/>`).join('');
+    return `<div class="chart-wrap">
+      <div class="chart-title"><span>${ex} (1RM)</span><b>${arr[arr.length-1].y} кг</b></div>
+      <svg class="line-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <line class="axis" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/>
+        <line class="axis" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/>
+        <path class="line gold" d="${path}"/>
+        ${dots}
+      </svg>
+    </div>`;
+  }).join('');
+}
+
+/* ====== quests ====== */
+function todayStr(){ return new Date().toLocaleDateString(); }
+function ensureQuests(){
+  const today = todayStr();
+  if(state.questsDate !== today){
+    state.questsDate = today;
+    state.quests = {};
+    // выбираем 3 случайных
+    const pool = [...QUESTS_POOL].sort(()=>Math.random()-0.5).slice(0,3);
+    pool.forEach(q=>{ state.quests[q.id] = {progress:0, done:false}; });
+    save();
+  }
+}
+function renderQuests(){
+  ensureQuests();
+  const el = document.getElementById('questsCard');
+  if(!el) return;
+  if(!state.session){
+    el.innerHTML = '';
+    return;
+  }
+  let html = `<div class="card"><h2>🎯 Ежедневные квесты</h2>`;
+  QUESTS_POOL.filter(q=>state.quests[q.id]).forEach(q=>{
+    const st = state.quests[q.id];
+    const prog = q.calc(state.session);
+    const pct = Math.min(100, Math.round(prog/q.need*100));
+    const done = prog >= q.need;
+    if(done && !st.done){ st.done = true; state.totalXp += q.reward; save(); }
+    html += `<div class="quest ${done?'done':''}">
+      <div class="q-info">
+        <div class="q-title">${q.title} ${done?'✅':''}</div>
+        <div class="q-prog">${prog}/${q.need}</div>
+        <div class="q-bar"><div class="q-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="q-reward">+${q.reward} XP</div>
+    </div>`;
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+function updateQuestsAfterSession(){
+  // прогресс уже учтён в renderQuests; финализация — при рендере
+}
+
+/* ====== share ====== */
+function openShareSheet(){
+  haptic(15); sfxClick();
+  const s = state.session;
+  let title = 'Мой прогресс', data;
+  if(s && s.sets.length){
+    data = {
+      sets: s.sets.length,
+      tonnage: s.sets.reduce((a,x)=>a+x.w*x.r,0),
+      xp: s.sets.reduce((a,x)=>a+x.xp,0),
+      records: s.sets.filter(x=>x.record).length
+    };
+    title = 'Тренировка сегодня';
+  } else {
+    data = {
+      sets: state.log.length,
+      tonnage: state.log.reduce((a,x)=>a+x.w*x.r,0),
+      xp: Math.round(state.totalXp),
+      records: state.log.filter(x=>x.record).length
+    };
+    title = 'Мой прогресс';
+  }
+  openSheet(`
+    <h3>📤 Поделиться</h3>
+    <div class="share-preview">
+      <div class="sp-title">${title}</div>
+      <div class="small">${state.name} · ${state.totalXp||0} XP</div>
+      <div class="sp-grid">
+        <div class="sp-cell"><div class="sp-k">Подходов</div><div class="sp-v">${data.sets}</div></div>
+        <div class="sp-cell"><div class="sp-k">Тоннаж</div><div class="sp-v">${data.tonnage} кг</div></div>
+        <div class="sp-cell"><div class="sp-k">XP</div><div class="sp-v">+${data.xp}</div></div>
+        <div class="sp-cell"><div class="sp-k">Рекордов</div><div class="sp-v">${data.records}</div></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="ghost" onclick="downloadShareCard()">⬇ PNG</button>
+      <button onclick="shareAsLink()">📤 Отправить</button>
+    </div>
+  `);
+  window.__shareData = {title, data};
+}
+
+function drawShareCard(){
+  const {title, data} = window.__shareData;
+  const W=600,H=800;
+  const c = document.createElement('canvas'); c.width=W; c.height=H;
+  const ctx = c.getContext('2d');
+  // bg
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#16213e'); g.addColorStop(1,'#1b2a4e');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // radial glow
+  const rg = ctx.createRadialGradient(W/2,H/2,50,W/2,H/2,W);
+  rg.addColorStop(0,'rgba(255,215,0,0.15)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+  // title
+  ctx.fillStyle='#ffd700'; ctx.font='bold 44px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('💪 PROKачка', W/2, 90);
+  ctx.fillStyle='#eef2ff'; ctx.font='bold 32px sans-serif';
+  ctx.fillText(title, W/2, 150);
+  ctx.fillStyle='#8a94b8'; ctx.font='22px sans-serif';
+  ctx.fillText(state.name + ' · ' + Math.round(state.totalXp||0) + ' XP', W/2, 190);
+  // grid
+  const cells = [
+    ['Подходов', data.sets],
+    ['Тоннаж', data.tonnage+' кг'],
+    ['XP', '+'+data.xp],
+    ['Рекордов', data.records],
+  ];
+  cells.forEach((c,i)=>{
+    const col = i%2, row = Math.floor(i/2);
+    const x = 80 + col*230, y = 280 + row*160;
+    ctx.fillStyle='rgba(0,0,0,0.3)';
+    roundRect(ctx,x,y,210,140,16); ctx.fill();
+    ctx.fillStyle='#8a94b8'; ctx.font='18px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(c[0], x+105, y+45);
+    ctx.fillStyle='#eef2ff'; ctx.font='bold 40px sans-serif';
+    ctx.fillText(String(c[1]), x+105, y+105);
+  });
+  // footer
+  ctx.fillStyle='#8a94b8'; ctx.font='18px sans-serif';
+  ctx.fillText('PROKачка · трекер тренировок', W/2, H-60);
+  ctx.fillStyle='#ffd700'; ctx.font='bold 22px sans-serif';
+  ctx.fillText(new Date().toLocaleDateString(), W/2, H-25);
+  return c;
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function downloadShareCard(){
+  const c = drawShareCard();
+  c.toBlob(b=>{
+    const url = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href=url; a.download='prokachka_share.png'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  });
+  haptic(15); sfxXp();
+  toast('PNG сохранён','var(--ok)');
+}
+function shareAsLink(){
+  const {title,data} = window.__shareData;
+  const text = `${title}: ${data.sets} подходов, ${data.tonnage} кг, +${data.xp} XP 💪`;
+  const url = 'https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(text);
+  if(inTG && tg.openTelegramLink) tg.openTelegramLink(url);
+  else window.open(url,'_blank');
+}
+
+/* ====== toast / effects ====== */
 function toast(text, color){
   const el = document.createElement('div');
   el.className='toast'+(color==='var(--gold)'?' rec':'');
@@ -835,25 +1394,22 @@ function toast(text, color){
   setTimeout(()=>el.remove(), 1400);
 }
 function levelUpFlash(){
-  const el = document.createElement('div');
-  el.className='levelup';
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(), 1000);
+  const el = document.createElement('div'); el.className='levelup';
+  document.body.appendChild(el); setTimeout(()=>el.remove(), 1000);
 }
 function confetti(n=30){
   const colors=['#ffd700','#e94560','#4e9cff','#3ddc97','#ff6b8a'];
   for(let i=0;i<n;i++){
-    const c=document.createElement('div');
-    c.className='confetti';
+    const c=document.createElement('div'); c.className='confetti';
     c.style.left = Math.random()*100+'%';
     c.style.background = colors[i%colors.length];
     c.style.animationDuration = (1+Math.random()*1.5)+'s';
     c.style.animationDelay = (Math.random()*.3)+'s';
-    document.body.appendChild(c);
-    setTimeout(()=>c.remove(), 3000);
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 3000);
   }
 }
 
+/* ====== data io ====== */
 function exportData(){
   haptic(10);
   const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
@@ -866,28 +1422,22 @@ function importData(e){
   const f = e.target.files[0]; if(!f) return;
   const r = new FileReader();
   r.onload = ()=>{
-    try{
-      state = JSON.parse(r.result);
-      save(); boot();
-      toast('Данные импортированы','var(--ok)');
-      haptic(20); sfxXp();
+    try{ state = JSON.parse(r.result); ensureStateShape(state); save(); boot();
+      toast('Данные импортированы','var(--ok)'); haptic(20); sfxXp();
     }catch(err){ toast('Ошибка файла','#ff6b8a'); }
   };
   r.readAsText(f);
 }
 function resetAll(){
-  haptic(30);
-  if(!confirm('Удалить все данные? Это необратимо.')) return;
   localStorage.removeItem(STORAGE);
   location.reload();
 }
 
+/* ====== boot ====== */
 function boot(){
   document.getElementById('skills').innerHTML =
-    '<div class="sk-line w60 skeleton"></div>' +
-    '<div class="sk-line w40 skeleton"></div>' +
-    '<div class="sk-line w60 skeleton"></div>' +
-    '<div class="sk-line w40 skeleton"></div>';
+    '<div class="sk-line w60 skeleton"></div><div class="sk-line w40 skeleton"></div>' +
+    '<div class="sk-line w60 skeleton"></div><div class="sk-line w40 skeleton"></div>';
 
   const sel = document.getElementById('exercise');
   sel.innerHTML='';
@@ -898,11 +1448,23 @@ function boot(){
     document.getElementById('trainIdle').style.display='none';
     document.getElementById('trainActive').style.display='block';
     renderSession();
+    onExerciseChange();
   }
+  // achievements triggers
+  state.achievements = state.achievements || {};
+  const now = new Date();
+  if(now.getHours()<7) state.achievements.earlyBirdDate = now.toLocaleDateString();
+  if(now.getHours()>=22) state.achievements.nightOwlDate = now.toLocaleDateString();
+  if(state.session){
+    state.achievements.usedSuperset = state.achievements.usedSuperset || false;
+  }
+
   renderHero();
   renderAch();
   renderLog();
   renderMeasures();
+  renderQuests();
+  renderStreak();
 
   const ss = document.getElementById('soundState');
   if(ss) ss.textContent = soundOn?'звук вкл':'звук выкл';
@@ -914,7 +1476,6 @@ function boot(){
     }, 60);
   });
 }
-
 boot();
 </script>
 </body>
